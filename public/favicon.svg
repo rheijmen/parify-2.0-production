@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background stripes: blue -> red -> orange gradient -->
+  <rect x="0" y="0" width="56" height="512" fill="#1a2949"/>
+  <rect x="56" y="0" width="48" height="512" fill="#1e397c"/>
+  <rect x="104" y="0" width="36" height="512" fill="#5c6fad"/>
+  <rect x="140" y="0" width="28" height="512" fill="#8992c0"/>
+  <rect x="168" y="0" width="8" height="512" fill="#fff"/>
+  <rect x="176" y="0" width="40" height="512" fill="#9e2a2b"/>
+  <rect x="216" y="0" width="44" height="512" fill="#b83030"/>
+  <rect x="260" y="0" width="40" height="512" fill="#cc3a30"/>
+  <rect x="300" y="0" width="32" height="512" fill="#d94a3a"/>
+  <rect x="332" y="0" width="8" height="512" fill="#e05a3a"/>
+  <rect x="340" y="0" width="36" height="512" fill="#e87830"/>
+  <rect x="376" y="0" width="36" height="512" fill="#f08c2c"/>
+  <rect x="412" y="0" width="36" height="512" fill="#f5a040"/>
+  <rect x="448" y="0" width="32" height="512" fill="#f8b060"/>
+  <rect x="480" y="0" width="32" height="512" fill="#fac080"/>
+  <!-- White "p" letter -->
+  <path d="M110,56 L110,456 L198,456 L198,336 L270,336 C356,336 416,272 416,196 C416,120 356,56 270,56 Z M198,140 L270,140 C310,140 336,168 336,196 C336,224 310,252 270,252 L198,252 Z" fill="white"/>
+</svg>

@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans text-sm text-gray-700 bg-gray-50 antialiased;
+    margin: 0;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+ * Parify UX baseline — messaging & focus guidance
+ *
+ * `parify-blocking` highlights a form field or interface area that is
+ * preventing the user from continuing. Apply it to the element wrapper
+ * (usually the <PFormField> or the outermost visual container of the
+ * control) so the user's eye is drawn directly to what needs action.
+ *
+ * `parify-step-message-enter` gives step-level messages a gentle
+ * entrance so they feel intentional rather than jarring.
+ *
+ * Parry the Parrot himself is never animated — he stays perfectly
+ * still so the message feels calm and trustworthy.
+ * ─────────────────────────────────────────────────────────────────────── */
+
+/* Blocking — uses box-shadow so the highlight never affects layout,
+ * which means it works just as well inside tight table cells as on
+ * standalone form cards. Two stacked shadows: a solid ring and a
+ * pulsing halo. */
+@keyframes parify-blocking-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 2px rgb(220, 38, 38),
+      0 0 0 5px rgba(220, 38, 38, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px rgb(220, 38, 38),
+      0 0 0 10px rgba(220, 38, 38, 0);
+  }
+}
+
+.parify-blocking {
+  animation: parify-blocking-pulse 1.8s ease-in-out infinite;
+  scroll-margin-top: 120px;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes parify-blocking-pulse-warning {
+  0%, 100% {
+    box-shadow:
+      0 0 0 2px rgb(217, 119, 6),
+      0 0 0 5px rgba(217, 119, 6, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px rgb(217, 119, 6),
+      0 0 0 10px rgba(217, 119, 6, 0);
+  }
+}
+
+.parify-blocking-warning {
+  animation: parify-blocking-pulse-warning 1.8s ease-in-out infinite;
+  scroll-margin-top: 120px;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes parify-step-message-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.parify-step-message-enter {
+  animation: parify-step-message-enter 260ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parify-blocking,
+  .parify-blocking-warning,
+  .parify-step-message-enter {
+    animation: none !important;
+  }
+}

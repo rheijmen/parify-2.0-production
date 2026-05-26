@@ -1,0 +1,12 @@
+import type { Notification } from '@/types'
+
+export const mockNotifications: Notification[] = [
+  { id: 'n-001', category: 'reminder', title: 'AVP opvolging: Spermo B.V.', description: 'De AVP uitvraag voor Spermo B.V. wacht al 7 dagen op reactie van de klant.', createdAt: '2026-04-08', read: false, linkRoute: '/app/avp-uitvraag', linkLabel: 'Bekijk AVP' },
+  { id: 'n-002', category: 'cao-change', title: 'CAO Metaal & Techniek - Loonsverhoging', description: 'Per 1 juli 2026 stijgen de lonen in de CAO Metaal & Techniek met 3,5%. Dit raakt 6 actieve AVPs.', createdAt: '2026-04-05', read: false, linkRoute: '/app/avp-uitvraag', linkLabel: 'Bekijk getroffen AVPs' },
+  { id: 'n-003', category: 'payout-moment', title: 'Eindejaarsuitkering - A.B.S. Cylinders', description: 'In mei wordt de eindejaarsuitkering uitgekeerd conform AVP v1.2. Controleer de berekening.', createdAt: '2026-04-03', read: true, linkRoute: '/app/avp-uitvraag', linkLabel: 'Bekijk berekening' },
+  { id: 'n-004', category: 'aging', title: 'AVP verlopen: Saputo Ned. B.V.', description: 'De AVP voor Saputo Ned. B.V. is verlopen per 15 januari 2026. Neem contact op voor verlenging.', createdAt: '2026-01-16', read: true, linkRoute: '/app/avp-uitvraag', linkLabel: 'Bekijk AVP' },
+  { id: 'n-005', category: 'reminder', title: 'M-AVP bevestiging: ABS Boekhorst', description: 'M-AVP voor Tom Bakker wacht op bevestiging van de klant sinds 10 maart.', createdAt: '2026-04-07', read: false, linkRoute: '/app/mavp-uitvraag', linkLabel: 'Bekijk M-AVP' },
+  { id: 'n-006', category: 'cao-change', title: 'CAO Bouw & Infra - Nieuwe toeslag', description: 'Per 1 april 2026 is een nieuwe bouwplaats-toeslag van €1,50/uur toegevoegd. Controleer actieve AVPs.', createdAt: '2026-04-01', read: false, linkRoute: '/app/avp-uitvraag', linkLabel: 'Controleer AVPs' },
+  { id: 'n-007', category: 'payout-moment', title: 'Vakantietoeslag - mei uitbetaling', description: 'De vakantietoeslag wordt in mei uitbetaald voor alle actieve plaatsingen. 14 M-AVPs betrokken.', createdAt: '2026-04-02', read: true, linkRoute: '/app/mavp-uitvraag', linkLabel: 'Bekijk plaatsingen' },
+  { id: 'n-008', category: 'aging', title: 'AVP >2 jaar ongewijzigd: Audi B.V.', description: 'De AVP voor Audi B.V. (v2.1) is sinds september 2025 niet meer gewijzigd. Overweeg een hertoetsing.', createdAt: '2026-04-09', read: false, linkRoute: '/app/avp-uitvraag', linkLabel: 'Bekijk AVP' },
+]

@@ -1,0 +1,2733 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parify interface lab</title>
+  <link rel="icon" href="data:," />
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #111827;
+      background: #f8fafc;
+    }
+
+    header,
+    aside,
+    main,
+    section,
+    article,
+    table,
+    dialog {
+      border: 1px solid #d1d5db;
+      background: #fff;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      padding: 12px;
+    }
+
+    fieldset {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: end;
+      border: 0;
+      padding: 0;
+      margin: 0;
+    }
+
+    label {
+      display: grid;
+      gap: 4px;
+      font-size: 12px;
+      color: #4b5563;
+    }
+
+    select,
+    input,
+    button,
+    textarea {
+      font: inherit;
+      min-height: 34px;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      min-height: calc(100vh - 74px);
+    }
+
+    aside {
+      border-top: 0;
+      padding: 12px;
+    }
+
+    main {
+      border-top: 0;
+      border-left: 0;
+      padding: 24px;
+      overflow: auto;
+    }
+
+    nav {
+      display: grid;
+      gap: 8px;
+    }
+
+    nav button {
+      text-align: left;
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      padding: 8px 10px;
+    }
+
+    nav button[aria-current="page"] {
+      border-color: #111827;
+      font-weight: 700;
+    }
+
+    .account-card {
+      position: relative;
+      margin-top: 24px;
+      padding: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      background: #fff;
+      font-size: 13px;
+    }
+
+    .account-trigger {
+      width: 100%;
+      min-height: 0;
+      padding: 8px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      text-align: left;
+    }
+
+    .account-trigger:hover,
+    .account-trigger:focus {
+      background: #f3f4f6;
+      outline: 1px solid #d1d5db;
+    }
+
+    .account-trigger .muted {
+      display: block;
+      margin-top: 2px;
+    }
+
+    .account-menu {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: calc(100% + 8px);
+      display: grid;
+      gap: 4px;
+      padding: 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgb(17 24 39 / 0.12);
+      z-index: 4;
+    }
+
+    .account-menu button {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      background: #fff;
+      text-align: left;
+      padding: 6px 8px;
+    }
+
+    .account-menu button:hover,
+    .account-menu button:focus {
+      border-color: #1f3f8b;
+      outline: 1px solid rgb(31 63 139 / 0.18);
+      background: #f8fafc;
+    }
+
+    .account-menu .danger-item {
+      border-top: 1px solid #e5e7eb;
+      margin-top: 4px;
+      padding-top: 8px;
+    }
+
+    section,
+    article {
+      padding: 14px;
+      margin: 0 0 12px;
+      border-radius: 4px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: 24px;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: 18px;
+    }
+
+    h3 {
+      font-size: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 12px;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.6fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    .stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .muted {
+      color: #6b7280;
+    }
+
+    .page-intro {
+      margin-top: -6px;
+      margin-bottom: 16px;
+      color: #6b7280;
+    }
+
+    .pill {
+      display: inline-block;
+      border: 1px solid #d1d5db;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 12px;
+      background: #f9fafb;
+    }
+
+    .primary {
+      background: #1f3f8b;
+      border: 1px solid #1f3f8b;
+      color: #fff;
+      border-radius: 4px;
+      padding: 6px 10px;
+    }
+
+    .danger {
+      border-color: #991b1b;
+      background: #fef2f2;
+    }
+
+    .notice {
+      border-color: #92400e;
+      background: #fffbeb;
+    }
+
+    .success {
+      border-color: #166534;
+      background: #f0fdf4;
+    }
+
+    .audit-ok {
+      border-color: #166534;
+      background: #f0fdf4;
+      color: #14532d;
+    }
+
+    .audit-warn {
+      border-color: #92400e;
+      background: #fffbeb;
+      color: #78350f;
+    }
+
+    .audit-error {
+      border-color: #991b1b;
+      background: #fef2f2;
+      color: #7f1d1d;
+    }
+
+    .compact {
+      font-size: 13px;
+    }
+
+    .simple-form {
+      display: grid;
+      gap: 12px;
+      max-width: 760px;
+    }
+
+    .simple-form label {
+      font-size: 13px;
+    }
+
+    .simple-form input,
+    .simple-form select,
+    .simple-form textarea {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid #9ca3af;
+      border-radius: 4px;
+      padding: 8px 10px;
+      background: #fff;
+    }
+
+    .status-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid #e5e7eb;
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    .lifecycle {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(160px, 1fr));
+      gap: 8px;
+    }
+
+    .lifecycle-step {
+      min-height: 86px;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      background: #f9fafb;
+      text-align: left;
+    }
+
+    .lifecycle-step.is-active {
+      border-color: #111827;
+      box-shadow: inset 0 0 0 1px #111827;
+      background: #fff;
+    }
+
+    .lifecycle-step strong,
+    .lifecycle-step span {
+      display: block;
+    }
+
+    .app-search {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin: 0 0 16px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+
+    .search-trigger {
+      width: min(680px, 100%);
+      min-height: 38px;
+      padding: 8px 10px;
+      border: 1px solid #9ca3af;
+      border-radius: 999px;
+      background: #fff;
+      color: #6b7280;
+      text-align: left;
+    }
+
+    .search-trigger:hover,
+    .search-trigger:focus {
+      border-color: #1f3f8b;
+      outline: 2px solid rgb(31 63 139 / 0.18);
+      outline-offset: 1px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #9ca3af;
+      border-radius: 4px;
+    }
+
+    .search-box:focus {
+      border-color: #1f3f8b;
+      outline: 2px solid rgb(31 63 139 / 0.18);
+      outline-offset: 1px;
+    }
+
+    .search-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+
+    .search-filters button[aria-current="page"] {
+      background: #1f3f8b;
+      border-color: #1f3f8b;
+      color: #fff;
+    }
+
+    .search-list {
+      display: grid;
+      gap: 8px;
+      max-height: min(52vh, 520px);
+      overflow: auto;
+    }
+
+    .search-result {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      background: #fff;
+      text-align: left;
+    }
+
+    .search-result:hover,
+    .search-result:focus {
+      border-color: #1f3f8b;
+      outline: 2px solid rgb(31 63 139 / 0.12);
+      outline-offset: 1px;
+    }
+
+    .search-meta {
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    dialog {
+      width: min(760px, calc(100vw - 40px));
+      border-radius: 6px;
+      padding: 18px;
+    }
+
+    dialog::backdrop {
+      background: rgb(0 0 0 / 0.25);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <fieldset aria-label="Demo controls">
+      <label>
+        Omgeving
+        <select id="environment">
+          <option value="client">Inlener omgeving</option>
+          <option value="internal">TecqGroep intern</option>
+        </select>
+      </label>
+
+      <label>
+        Rol
+        <select id="role"></select>
+      </label>
+
+      <label>
+        View
+        <select id="view"></select>
+      </label>
+
+      <label>
+        Scenario
+        <select id="scenario"></select>
+      </label>
+
+      <label>
+        Zoek
+        <input id="search" type="search" placeholder="Zoeken..." />
+      </label>
+
+      <button id="demoContext" type="button">Demo-uitleg</button>
+      <button id="auditStatus" type="button">Audit</button>
+      <button id="reset" type="button">Reset</button>
+    </fieldset>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <h2 id="tenantName">ABC Metaal B.V.</h2>
+      <p class="muted" id="roleLabel">Klant-gebruiker</p>
+      <nav id="sideNav" aria-label="Demo navigatie"></nav>
+      <div class="account-card" aria-label="Account">
+        <button id="accountTrigger" class="account-trigger" type="button" aria-expanded="false" aria-controls="accountMenu">
+          <strong id="accountName">Susanna Linker</strong>
+          <span class="muted" id="accountMail">s.linker@abcmetaal.nl</span>
+        </button>
+        <div id="accountMenu" class="account-menu" hidden></div>
+      </div>
+    </aside>
+
+    <main id="app" tabindex="-1"></main>
+  </div>
+
+  <dialog id="modal">
+    <form method="dialog">
+      <h2 id="modalTitle">Demo actie</h2>
+      <div id="modalBody"></div>
+      <p class="row">
+        <button value="close">Sluiten</button>
+      </p>
+    </form>
+  </dialog>
+
+  <dialog id="searchDialog">
+    <form method="dialog">
+      <p class="row" style="justify-content: space-between;">
+        <strong>Zoeken</strong>
+        <button value="close" aria-label="Sluiten">Sluiten</button>
+      </p>
+      <input id="searchDialogInput" class="search-box" type="search" placeholder="Zoek in ABC Metaal..." />
+      <div id="searchFilters" class="search-filters" role="tablist" aria-label="Zoekfilters"></div>
+      <div id="searchResults" class="search-list"></div>
+      <p class="row">
+        <label><input id="searchArchive" type="checkbox" /> Ook archief</label>
+      </p>
+    </form>
+  </dialog>
+
+  <script>
+    const state = {
+      environment: "client",
+      role: "client-user",
+      view: "client-inbox",
+      scenario: "normal",
+      search: "",
+      docFilter: "all",
+      searchFilter: "all",
+      includeArchive: false,
+      selectedEmployeeId: "karim",
+      accountMenuOpen: false
+    };
+
+    const roles = {
+      client: [
+        ["client-user", "Klant-gebruiker"],
+        ["client-admin", "Klant-admin"]
+      ],
+      internal: [
+        ["am", "Accountmanager"],
+        ["tm", "Teammanager"],
+        ["hr", "HR-admin"],
+        ["director", "Directie"]
+      ]
+    };
+
+    const scenariosByEnvironment = {
+      client: [
+        ["normal", "Normaal"],
+        ["avp-progress", "AVP bezig"],
+        ["mavp-open", "M-AVP's open"],
+        ["documents-review", "Document wacht op beoordeling"],
+        ["client-upload-change", "Melding aangeleverd"],
+        ["client-action", "AVP vraagt handtekening"],
+        ["all-good", "Op orde"]
+      ],
+      internal: [
+        ["normal", "Normaal"],
+        ["cao-change", "CAO-wijziging"],
+        ["client-upload-change", "Klantupload wijziging"],
+        ["fiat-needed", "Fiat nodig"],
+        ["client-action", "Klantactie open"],
+        ["system-check", "Systeemcontrole open"],
+        ["new-cw-placement", "M-AVP + plaatsingsbewijs"],
+        ["all-good", "Op orde"]
+      ]
+    };
+
+    const viewsByRole = {
+      "client-user": [
+        ["client-inbox", "Inbox"],
+        ["client-mavps", "Medewerker-specifiek arbeidsvoorwaardenprofiel"],
+        ["client-placements", "Plaatsingen"],
+        ["client-avp", "Arbeidsvoorwaardenprofiel"],
+        ["client-employee-detail", "Medewerker detail"],
+        ["client-change-submit", "Aanleveren"],
+        ["client-docs", "Dossiercentrum"],
+        ["client-help", "Help & Contact"]
+      ],
+      "client-admin": [
+        ["client-inbox", "Inbox"],
+        ["client-mavps", "Medewerker-specifiek arbeidsvoorwaardenprofiel"],
+        ["client-placements", "Plaatsingen"],
+        ["client-avp", "Arbeidsvoorwaardenprofiel"],
+        ["client-employee-detail", "Medewerker detail"],
+        ["client-change-submit", "Aanleveren"],
+        ["client-docs", "Dossiercentrum"],
+        ["client-users", "Gebruikersbeheer"],
+        ["client-help", "Help & Contact"]
+      ],
+      am: [
+        ["am-dashboard", "Inbox"],
+        ["am-changes", "Wijzigingen"],
+        ["am-classify", "Intake + impact"],
+        ["am-assisted", "AM assisted"],
+        ["internal-customers", "Klanten"],
+        ["internal-customer-detail", "ABC Metaal"],
+        ["internal-employee-detail", "Karim"],
+        ["internal-cw-overview", "Componentenwijzer"],
+        ["internal-cw-detail", "CW detail"],
+        ["internal-docs", "Dossiercentrum"]
+      ],
+      tm: [
+        ["tm-dashboard", "Inbox"],
+        ["tm-approvals", "Fiat en overrides"],
+        ["tm-review", "Fiat detail"],
+        ["tm-team", "Teamoverzicht"],
+        ["tm-audit", "Audit"]
+      ],
+      hr: [
+        ["hr-dashboard", "Inbox"],
+        ["hr-cao", "CAO-wijzigingen"],
+        ["hr-new-change", "Wijziging duiden"],
+        ["hr-impact", "Impactoverzicht"],
+        ["hr-not-found", "Niet gevonden"],
+        ["hr-base-values", "Mapping en grondslagen"],
+        ["hr-tap", "TAP"],
+        ["hr-audit", "Audit/afdwinging"]
+      ],
+      director: [
+        ["director-dashboard", "Dashboard"],
+        ["director-changes", "Wijzigingen read-only"],
+        ["director-audit", "Audit read-only"]
+      ]
+    };
+
+    const employees = [
+      {
+        id: "karim",
+        name: "Karim",
+        birth: "1989-07-12",
+        role: "Elektromonteur",
+        hours: "38u/week",
+        placement: { status: "active", start: "2025-07-01", end: "", basisMavp: "v1.0" },
+        mavp: { current: { version: "v1.0", status: "signed" }, pending: { version: "v1.1", status: "not-signed" } }
+      },
+      {
+        id: "anouk",
+        name: "Anouk",
+        birth: "1994-04-03",
+        role: "Operator",
+        hours: "32u/week",
+        placement: { status: "active", start: "2025-09-01", end: "2026-08-31", basisMavp: "v1.0" },
+        mavp: { current: { version: "v1.0", status: "signed" }, pending: { version: "v1.1", status: "not-opened" } }
+      },
+      {
+        id: "bram",
+        name: "Bram",
+        birth: "1981-09-21",
+        role: "Monteur",
+        hours: "40u/week",
+        placement: { status: "ready-to-start", start: "", end: "", basisMavp: "v1.0" },
+        mavp: { current: { version: "v1.0", status: "signed" } }
+      },
+      {
+        id: "nolian",
+        name: "Nolian",
+        birth: "2001-02-18",
+        role: "Logistiek",
+        hours: "24u/week",
+        placement: { status: "ready-to-start", start: "", end: "", basisMavp: "v1.0" },
+        mavp: { current: { version: "v1.0", status: "signed" } }
+      },
+      {
+        id: "yasmine",
+        name: "Yasmine",
+        birth: "1997-11-05",
+        role: "Administratief medewerker",
+        hours: "36u/week",
+        placement: { status: "waiting-for-mavp", start: "", end: "", basisMavp: "" },
+        mavp: { current: { version: "v1.0", status: "not-opened" } }
+      }
+    ];
+
+    const docs = [
+      ["ABC Metaal - AVP - v2.0", "Parify Docs", "ABC Metaal", "23-10-'26", "Getekend"],
+      ["Beoordelingsrapport Karim Q1", "Upload", "Karim", "12-05-'26", "Wacht op beoordeling door TecqGroep"],
+      ["M-AVP Anouk samenvatting", "Parify Docs", "Anouk", "24-04-'26", "Niet getekend"],
+      ["M-AVP Nolian", "Parify Docs", "Nolian", "12-04-'26", "Getekend"],
+      ["Personeelshandboek ABC Metaal", "Upload", "ABC Metaal", "24-05-'26", "In behandeling"],
+      ["Beoordelingsrapport Q1", "Upload", "Karim", "12-04-'26", "Wacht op beoordeling door TecqGroep"],
+      ["Arbeidsovereenkomst Karim", "Upload", "Karim", "02-02-'26", "Beschikbaar"],
+      ["M-AVP Karim concept", "Parify Docs", "Karim", "30-01-'26", "Niet getekend"],
+      ["CV Karim", "Upload", "Karim", "21-01-'26", "Beschikbaar"]
+    ];
+
+    const changes = [
+      {
+        id: "chg-cao-2026",
+        title: "CAO Metaal & Techniek - reiskosten en inzettoeslag",
+        source: "HR",
+        owner: "HR",
+        customer: "Meerdere klanten",
+        type: "CAO",
+        classification: "Te beoordelen",
+        route: "HR beoordeelt, AM volgt klant op",
+        status: "Open",
+        impact: "18 klanten, 64 M-AVP's",
+        next: "HR bevestigt impact en zet opvolging klaar voor AM's"
+      },
+      {
+        id: "chg-karim-upload",
+        title: "Beoordelingsrapport Karim Q1 wijzigt inzettoeslag",
+        source: "Klantupload",
+        owner: "Rik Heijmen",
+        customer: "ABC Metaal",
+        type: "Medewerkerdocument",
+        classification: "Te beoordelen",
+        route: "HR beoordeling",
+        status: "Wacht op HR",
+        impact: "Karim M-AVP v1.1",
+        next: "HR bevestigt arbeidsvoorwaardelijke impact"
+      },
+      {
+        id: "chg-handbook",
+        title: "Nieuw personeelshandboek ABC Metaal",
+        source: "Klant",
+        owner: "Rik Heijmen",
+        customer: "ABC Metaal",
+        type: "AVP-bron",
+        classification: "Klantactie",
+        route: "Klant bekijkt en tekent",
+        status: "Wacht op klant",
+        impact: "AVP v2.1, Anouk/Karim/Yasmine M-AVP",
+        next: "Klant tekent eindrapport/diff"
+      },
+      {
+        id: "chg-admin-fix",
+        title: "AVP heropenen voor administratieve correctie",
+        source: "AM assisted",
+        owner: "Rik Heijmen",
+        customer: "ABC Metaal",
+        type: "Correctie",
+        classification: "Administratief",
+        route: "AM verwerkt binnen kaders",
+        status: "Concept",
+        impact: "AVP metadata, geen klant-handtekening",
+        next: "Onderbouwing toevoegen"
+      }
+    ];
+
+    const componentGuides = [
+      ["Karim (12-07-'89)", "ABC Metaal", "Elektromonteur", "M-AVP v1.0", "CW v1.1", "Actief", "22-05-'26"],
+      ["Anouk (03-04-'94)", "ABC Metaal", "Operator", "M-AVP v1.0", "CW v1.0", "Actief", "24-04-'26"],
+      ["Bram (21-09-'81)", "ABC Metaal", "Monteur", "M-AVP v1.0", "CW v1.0", "Oude versie", "12-04-'26"]
+    ];
+
+    const app = document.querySelector("#app");
+    const environmentSelect = document.querySelector("#environment");
+    const roleSelect = document.querySelector("#role");
+    const viewSelect = document.querySelector("#view");
+    const scenarioSelect = document.querySelector("#scenario");
+    const searchInput = document.querySelector("#search");
+    const auditStatus = document.querySelector("#auditStatus");
+    const sideNav = document.querySelector("#sideNav");
+    const modal = document.querySelector("#modal");
+    const searchDialog = document.querySelector("#searchDialog");
+    const searchDialogInput = document.querySelector("#searchDialogInput");
+    const searchResults = document.querySelector("#searchResults");
+    const searchFilters = document.querySelector("#searchFilters");
+    const searchArchive = document.querySelector("#searchArchive");
+    const accountTrigger = document.querySelector("#accountTrigger");
+    const accountMenu = document.querySelector("#accountMenu");
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function setOptions(select, options, value) {
+      select.innerHTML = options.map(([key, label]) => {
+        const selected = key === value ? " selected" : "";
+        return `<option value="${key}"${selected}>${label}</option>`;
+      }).join("");
+    }
+
+    function currentViews() {
+      return viewsByRole[state.role] || viewsByRole["client-user"];
+    }
+
+    function currentScenarios() {
+      return scenariosByEnvironment[state.environment] || scenariosByEnvironment.client;
+    }
+
+    function currentClientAccount() {
+      if (state.role === "client-admin") {
+        return {
+          name: "Bart de Vries",
+          mail: "b.devries@abcmetaal.nl"
+        };
+      }
+      return {
+        name: "Susanna Linker",
+        mail: "s.linker@abcmetaal.nl"
+      };
+    }
+
+    function currentAccountMenuItems() {
+      if (state.environment === "client") {
+        if (state.role === "client-admin") {
+          return [
+            ["Gebruikersbeheer", "view:client-users", ""],
+            ["Uitloggen", "logout"]
+          ];
+        }
+
+        return [
+          ["Uitloggen", "logout"]
+        ];
+      }
+
+      return [
+        ["Uitloggen", "logout"]
+      ];
+    }
+
+    function renderAccountMenu() {
+      const items = currentAccountMenuItems();
+      accountMenu.innerHTML = items.map(([label, action]) => {
+        if (action.startsWith("view:")) {
+          const view = action.split(":")[1];
+          return `<button type="button" data-account-view="${view}">${label}</button>`;
+        }
+        const extraClass = action === "logout" ? "danger-item" : "";
+        return `<button type="button" class="${extraClass}" data-account-action="${escapeHtml(action)}">${label}</button>`;
+      }).join("");
+      accountMenu.hidden = !state.accountMenuOpen;
+      accountTrigger.setAttribute("aria-expanded", state.accountMenuOpen ? "true" : "false");
+    }
+
+    function accountActionTitle(action) {
+      if (action === "profile") return "Mijn profiel";
+      if (action === "email") return "E-mailadres wijzigen";
+      if (action === "logout") return "Uitloggen";
+      return "Account";
+    }
+
+    function accountActionBody(action) {
+      const account = state.environment === "client"
+        ? currentClientAccount()
+        : { name: "Rik Heijmen", mail: "rik.heijmen@tecqgroep.nl" };
+      const roleLabel = (roles[state.environment] || []).find(([key]) => key === state.role)?.[1] || state.role;
+      const isClientAdmin = state.environment === "client" && state.role === "client-admin";
+
+      if (action === "profile") {
+        return `
+          ${table(["Veld", "Waarde", ""], [
+            ["Naam", escapeHtml(account.name), "<button type=\"button\">Wijzig</button>"],
+            ["E-mailadres", escapeHtml(account.mail), "<button type=\"button\">Wijzig</button>"],
+            ["Rol", escapeHtml(roleLabel), "<button type=\"button\">Wijzig</button>"]
+          ])}
+          <p class="row">
+            <button type="button">Uitloggen</button>
+          </p>
+        `;
+      }
+
+      if (action === "email") {
+        return `
+          <div class="simple-form">
+            <label>Huidig e-mailadres
+              <input value="${escapeHtml(account.mail)}" readonly />
+            </label>
+            <label>Nieuw e-mailadres
+              <input placeholder="naam@abcmetaal.nl" />
+            </label>
+          </div>
+          <p class="row"><button type="button">Verificatie sturen</button></p>
+        `;
+      }
+
+      if (action === "logout") {
+        return `
+          <p>Je bent ingelogd als ${escapeHtml(account.name)}.</p>
+          <p class="row"><button type="button">Uitloggen</button></p>
+        `;
+      }
+
+      return "<p>Geen accountactie beschikbaar.</p>";
+    }
+
+    function closeAccountMenu() {
+      if (!state.accountMenuOpen) return;
+      state.accountMenuOpen = false;
+      renderAccountMenu();
+    }
+
+    function ensureViewAllowed() {
+      const allowed = currentViews();
+      if (!allowed.some(([key]) => key === state.view)) {
+        state.view = allowed[0][0];
+      }
+      const scenarios = currentScenarios();
+      if (!scenarios.some(([key]) => key === state.scenario)) {
+        state.scenario = scenarios[0][0];
+      }
+    }
+
+    function syncControls() {
+      ensureViewAllowed();
+      setOptions(roleSelect, roles[state.environment], state.role);
+      setOptions(viewSelect, currentViews(), state.view);
+      setOptions(scenarioSelect, currentScenarios(), state.scenario);
+      environmentSelect.value = state.environment;
+      searchInput.value = state.search;
+      document.querySelector("#tenantName").textContent = state.environment === "client" ? "ABC Metaal B.V." : "TecqGroep";
+      document.querySelector("#roleLabel").textContent = roles[state.environment].find(([key]) => key === state.role)?.[1] || "";
+      if (state.environment === "client") {
+        const account = currentClientAccount();
+        document.querySelector("#accountName").textContent = account.name;
+        document.querySelector("#accountMail").textContent = account.mail;
+      } else {
+        document.querySelector("#accountName").textContent = "Rik Heijmen";
+        document.querySelector("#accountMail").textContent = "rik.heijmen@tecqgroep.nl";
+      }
+    }
+
+    function renderNav() {
+      if (state.environment === "client") {
+        const current = (key) => key === state.view ? ' aria-current="page"' : "";
+        const users = state.role === "client-admin"
+          ? `<button type="button" data-view="client-users"${current("client-users")}>Gebruikersbeheer</button>`
+          : "";
+        sideNav.innerHTML = `
+          <button type="button" data-view="client-inbox"${current("client-inbox")}>Inbox</button>
+          <button type="button" data-view="client-mavps"${current("client-mavps")} title="Medewerker-specifiek arbeidsvoorwaardenprofiel">M-AVP</button>
+          <button type="button" data-view="client-placements"${current("client-placements")}>Plaatsingen</button>
+          <button type="button" data-view="client-avp"${current("client-avp")} title="Arbeidsvoorwaardenprofiel">AVP</button>
+          <button type="button" data-view="client-change-submit"${current("client-change-submit")}>Aanleveren</button>
+          <button type="button" data-view="client-docs"${current("client-docs")}>Dossiercentrum</button>
+          ${users}
+          <button type="button" data-view="client-help"${current("client-help")}>Help & Contact</button>
+        `;
+        return;
+      }
+
+      sideNav.innerHTML = currentViews().map(([key, label]) => {
+        const current = key === state.view ? ' aria-current="page"' : "";
+        return `<button type="button" data-view="${key}"${current}>${label}</button>`;
+      }).join("");
+    }
+
+    function actionButton(label, title, body) {
+      const cleanBody = String(body || "").replace(/^Demo:\s*/i, "");
+      return `<button type="button" data-modal-title="${escapeHtml(title)}" data-modal-body="${escapeHtml(cleanBody)}">${escapeHtml(label)}</button>`;
+    }
+
+    function openDemoModal(button) {
+      document.querySelector("#modalTitle").textContent = button.dataset.modalTitle;
+      const title = button.dataset.modalTitle;
+      const isAudit = title === "Automatische audit";
+      const isHtmlBody = (button.dataset.modalBody || "").trim().startsWith("<");
+      const isClientReadonly = state.environment === "client";
+      const isCw = title.includes("Componentenwijzer") || title.includes("CW ");
+      const modalEmployee = employeeFromText(title) || selectedEmployee();
+      const clientCanSign = isClientReadonly && (
+        title.includes("Arbeidsvoorwaardenprofiel")
+        || (title.includes("M-AVP") && hasOpenMavpAction(modalEmployee))
+      );
+      const actions = isAudit
+        ? ""
+        : isClientReadonly
+        ? clientCanSign
+          ? '<p class="row"><button type="button">Ondertekenen</button><button type="button">Ondertekenaar aanwijzen</button></p>'
+          : ""
+        : isCw
+          ? '<p class="row"><button type="button">Openen</button><button type="button">Export XLS</button><button type="button">Opslaan als nieuwe versie</button></p>'
+          : '<p class="row"><button type="button">Downloaden</button><button type="button">Delen</button><button type="button">Archiveren</button></p>';
+      const readonlyReport = isAudit
+        ? button.dataset.modalBody
+        : isClientReadonly && title.includes("M-AVP")
+        ? clientMavpReport(modalEmployee)
+        : isClientReadonly && title.includes("Arbeidsvoorwaardenprofiel")
+          ? clientAvpReport()
+        : isHtmlBody
+          ? button.dataset.modalBody
+        : `<p>${button.dataset.modalBody}</p>`;
+      document.querySelector("#modalBody").innerHTML = `${readonlyReport}${actions}`;
+      modal.showModal();
+    }
+
+    function filteredDocs(type = "") {
+      const term = state.search.trim().toLowerCase();
+      return docs.filter((doc) => {
+        const matchesType = !type || doc[1] === type;
+        const haystack = doc.join(" ").toLowerCase();
+        return matchesType && (!term || haystack.includes(term));
+      });
+    }
+
+    function isClientAllowedDoc(doc) {
+      const allowedTitles = ["AVP", "M-AVP", "CV", "Beoordelingsrapport", "Personeelshandboek"];
+      return allowedTitles.some((title) => doc[0].includes(title));
+    }
+
+    function clientVisibleDocs() {
+      return filteredDocs().filter(isClientAllowedDoc);
+    }
+
+    function docsVisibleForCurrentEnvironment() {
+      if (state.environment !== "client") return docs;
+      return docs.filter(isClientAllowedDoc);
+    }
+
+    const mavpStatusLabels = {
+      signed: "Getekend",
+      "not-signed": "Niet getekend",
+      "not-opened": "Niet geopend"
+    };
+
+    function mavpStatusLabel(status) {
+      return mavpStatusLabels[status] || status;
+    }
+
+    function activeMavp(employee) {
+      return employee.mavp.pending || employee.mavp.current;
+    }
+
+    function mavpDisplay(employee) {
+      const active = activeMavp(employee);
+      return `<span class="pill">${active.version}</span> ${mavpStatusLabel(active.status).toLowerCase()}`;
+    }
+
+    function mavpPlainText(employee) {
+      const active = activeMavp(employee);
+      return `${active.version} ${mavpStatusLabel(active.status)}`;
+    }
+
+    function hasOpenMavpAction(employee) {
+      const active = activeMavp(employee);
+      return active.status === "not-signed" || active.status === "not-opened";
+    }
+
+    function placementStatus(employee) {
+      if (employee.placement.status === "active") return "Actief";
+      if (employee.placement.status === "ready-to-start") return "Klaar voor start";
+      if (employee.placement.status === "waiting-for-mavp") return "Wacht op M-AVP";
+      if (employee.placement.status === "ended") return "Einde plaatsing";
+      return "Onbekend";
+    }
+
+    function placementBasisLabel(employee) {
+      return employee.placement.basisMavp ? `M-AVP ${employee.placement.basisMavp}` : "-";
+    }
+
+    function placementStartLabel(employee) {
+      return employee.placement.start ? displayDate(employee.placement.start) : "onbekend";
+    }
+
+    function placementEndLabel(employee) {
+      return employee.placement.end ? displayDate(employee.placement.end) : "-";
+    }
+
+    function lifecycleActiveKey(employee) {
+      if (employee.placement.status === "active") return "active";
+      if (employee.placement.status === "ready-to-start") return "proof";
+      if (employee.placement.status === "waiting-for-mavp") return "mavp";
+      if (employee.placement.status === "ended") return "ended";
+      return "mavp";
+    }
+
+    function lifecycleSteps(employee) {
+      const current = employee.mavp.current;
+      const pending = employee.mavp.pending;
+      const mavpDetail = pending
+        ? `${current.version} getekend - wijziging ${pending.version} ${mavpStatusLabel(pending.status).toLowerCase()}`
+        : `${current.version} ${mavpStatusLabel(current.status).toLowerCase()}`;
+      const proofDetail = employee.placement.status === "waiting-for-mavp"
+        ? "nog niet beschikbaar"
+        : employee.placement.status === "ready-to-start"
+          ? "klaar voor start"
+          : "verwerkt";
+      const activeDetail = employee.placement.status === "active"
+        ? `sinds ${placementStartLabel(employee)}`
+        : employee.placement.status === "ready-to-start"
+          ? "wacht op startdatum"
+          : employee.placement.status === "ended"
+            ? "afgesloten"
+            : "nog niet actief";
+      const endedDetail = employee.placement.status === "ended"
+        ? "afgesloten"
+        : employee.placement.status === "active"
+          ? "opstarten mogelijk"
+          : "nog niet beschikbaar";
+
+      return [
+        { key: "mavp", title: "1 M-AVP", detail: mavpDetail },
+        { key: "proof", title: "2 Plaatsingsbewijs", detail: proofDetail },
+        { key: "active", title: "3 Plaatsing actief", detail: activeDetail },
+        { key: "ended", title: "4 Einde plaatsing", detail: endedDetail }
+      ];
+    }
+
+    function renderLifecycle(employee) {
+      const activeKey = lifecycleActiveKey(employee);
+      return `
+        <div class="lifecycle">
+          ${lifecycleSteps(employee).map((step) => `
+            <button type="button" class="lifecycle-step${step.key === activeKey ? " is-active" : ""}" data-modal-title="${escapeHtml(step.title)}" data-modal-body="${escapeHtml(step.detail)}">
+              <strong>${escapeHtml(step.title)}</strong>
+              <span>${escapeHtml(step.detail)}</span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function currentMavpSummary(employee) {
+      const current = employee.mavp.current;
+      const pending = employee.mavp.pending;
+      if (!pending) return `M-AVP ${current.version} ${mavpStatusLabel(current.status).toLowerCase()}`;
+      return `M-AVP ${current.version} getekend; wijziging ${pending.version} ${mavpStatusLabel(pending.status).toLowerCase()}`;
+    }
+
+    function placementProofStatus(employee) {
+      if (employee.placement.status === "waiting-for-mavp") return "Nog niet beschikbaar";
+      if (employee.placement.status === "ready-to-start") return "Klaar voor start plaatsing";
+      if (employee.placement.status === "active") return "Verwerkt";
+      if (employee.placement.status === "ended") return "Afgesloten";
+      return "Onbekend";
+    }
+
+    function versionNumber(version) {
+      return Number(String(version || "").replace(/^v/i, "")) || 0;
+    }
+
+    function isSigned(status) {
+      return status === "signed";
+    }
+
+    function auditDemoData() {
+      const errors = [];
+      const warnings = [];
+      const forbiddenClientDocs = ["Componentenwijzer", "CW ", "TAP", "Plaatsingsbewijs", "Plaatsingsbevestiging"];
+      const forbiddenTerms = ["uit" + "dienst", "in" + "dienst", "plaatsings" + "bevestiging", "maj" + "or", "min" + "or", "pat" + "ch"];
+
+      employees.forEach((employee) => {
+        const current = employee.mavp.current;
+        const pending = employee.mavp.pending;
+
+        if (employee.placement.status === "active") {
+          if (!employee.placement.basisMavp) {
+            errors.push(`${employee.name}: actieve plaatsing zonder basis-M-AVP.`);
+          }
+          if (!current || !isSigned(current.status) || current.version !== employee.placement.basisMavp) {
+            errors.push(`${employee.name}: actieve plaatsing moet rusten op getekende ${employee.placement.basisMavp}.`);
+          }
+        }
+
+        if (employee.placement.status === "ready-to-start" && (!current || !isSigned(current.status))) {
+          errors.push(`${employee.name}: start plaatsing kan niet klaarstaan zonder getekende M-AVP.`);
+        }
+
+        if (employee.placement.status === "waiting-for-mavp" && employee.placement.basisMavp) {
+          errors.push(`${employee.name}: wacht op M-AVP maar heeft toch een basis-M-AVP.`);
+        }
+
+        if (pending && (!current || !isSigned(current.status))) {
+          errors.push(`${employee.name}: open wijziging zonder eerdere getekende M-AVP.`);
+        }
+
+        if (pending && versionNumber(pending.version) <= versionNumber(current?.version)) {
+          errors.push(`${employee.name}: wijzigingsversie moet hoger zijn dan huidige M-AVP.`);
+        }
+      });
+
+      docs.filter(isClientAllowedDoc).forEach((doc) => {
+        const label = doc.join(" ");
+        forbiddenClientDocs.forEach((term) => {
+          if (label.includes(term)) {
+            errors.push(`Klantzichtbaar document bevat verboden type: ${term} (${doc[0]}).`);
+          }
+        });
+      });
+
+      componentGuides.forEach((cw) => {
+        const employeeName = cw[0].split(" (")[0];
+        const employee = employees.find((item) => item.name === employeeName);
+        if (!employee) {
+          errors.push(`Componentenwijzer zonder bekende medewerker: ${cw[0]}.`);
+          return;
+        }
+        if (!employee.mavp.current || !isSigned(employee.mavp.current.status)) {
+          errors.push(`${employee.name}: Componentenwijzer zonder getekende M-AVP.`);
+        }
+        if (cw[3] !== `M-AVP ${employee.mavp.current.version}`) {
+          errors.push(`${employee.name}: Componentenwijzer verwijst naar ${cw[3]}, maar huidige getekende M-AVP is ${employee.mavp.current.version}.`);
+        }
+      });
+
+      const visibleText = [app, sideNav, accountMenu, modal].map((element) => element?.innerText || "").join(" ").toLowerCase();
+      forbiddenTerms.forEach((term) => {
+        if (visibleText.includes(term)) {
+          warnings.push(`Controleer zichtbare tekst op vermeden term: ${term}.`);
+        }
+      });
+
+      return { errors, warnings };
+    }
+
+    function assertDemoData() {
+      const result = auditDemoData();
+      if (result.errors.length || result.warnings.length) {
+        console.group("Parify demo audit");
+        result.errors.forEach((error) => console.error(error));
+        result.warnings.forEach((warning) => console.warn(warning));
+        console.groupEnd();
+      }
+      return result;
+    }
+
+    function updateAuditStatus() {
+      const result = auditDemoData();
+      const count = result.errors.length + result.warnings.length;
+      auditStatus.textContent = count ? `Audit: ${count}` : "Audit: OK";
+      auditStatus.classList.toggle("audit-ok", count === 0);
+      auditStatus.classList.toggle("audit-warn", result.errors.length === 0 && result.warnings.length > 0);
+      auditStatus.classList.toggle("audit-error", result.errors.length > 0);
+      auditStatus.title = count
+        ? "Open de audit om regels en bevindingen te bekijken."
+        : "Geen auditbevindingen op de huidige brondata en zichtbare view.";
+      return result;
+    }
+
+    function renderAuditReport() {
+      const result = updateAuditStatus();
+      const rows = [
+        ["Plaatsing actief", "Alleen toegestaan op een getekende basis-M-AVP"],
+        ["Start plaatsing", "Alleen klaarzetten na getekende M-AVP"],
+        ["M-AVP wijziging", "Open wijziging vereist een eerdere getekende M-AVP-versie"],
+        ["Componentenwijzer", "Alleen intern en alleen vanuit getekende M-AVP"],
+        ["Klantdocumenten", "Klant ziet geen CW, TAP of plaatsingsbewijs"],
+        ["Terminologie", "Alleen start plaatsing, plaatsing actief en einde plaatsing; geen klantzichtbare interne wijzigingstaal"]
+      ];
+      const findings = [...result.errors, ...result.warnings];
+      const findingsHtml = findings.length
+        ? table(["Type", "Melding"], [
+            ...result.errors.map((error) => ["Fout", error]),
+            ...result.warnings.map((warning) => ["Waarschuwing", warning])
+          ])
+        : "<p>Geen bevindingen.</p>";
+
+      return `
+        <section class="${result.errors.length ? "audit-error" : result.warnings.length ? "audit-warn" : "audit-ok"}">
+          <h2>Automatische audit</h2>
+          <p>Deze demo controleert de belangrijkste procesregels bij elke render. De audit vervangt geen inhoudelijke review, maar vangt tegenstrijdigheden zoals een actieve plaatsing zonder getekende basis-M-AVP.</p>
+        </section>
+        <section>
+          <h2>Bewakingsregels</h2>
+          ${table(["Regel", "Wat wordt bewaakt"], rows)}
+        </section>
+        <section>
+          <h2>Bevindingen</h2>
+          ${findingsHtml}
+        </section>
+      `;
+    }
+
+    function filteredEmployees() {
+      const term = state.search.trim().toLowerCase();
+      return employees.filter((employee) => {
+        const haystack = [
+          employee.name,
+          employee.birth,
+          displayBirth(employee.birth),
+          employee.role,
+          employee.hours,
+          placementStatus(employee),
+          mavpPlainText(employee),
+          employee.mavp.current?.version,
+          employee.mavp.pending?.version
+        ].join(" ").toLowerCase();
+        return !term || haystack.includes(term);
+      });
+    }
+
+    function displayBirth(value) {
+      const [year, month, day] = value.split("-");
+      return `${day}-${month}-'${year.slice(2)}`;
+    }
+
+    function displayDate(value) {
+      const [year, month, day] = value.split("-");
+      return `${day}-${month}-${year}`;
+    }
+
+    function employeeLabel(employee) {
+      return `${employee.name} (${displayBirth(employee.birth)})`;
+    }
+
+    function employeeFromText(value) {
+      return employees.find((employee) => String(value).includes(employee.name));
+    }
+
+    function selectedEmployee() {
+      return employees.find((employee) => employee.id === state.selectedEmployeeId) || employees[0];
+    }
+
+    function personLabel(name) {
+      const employee = employees.find((item) => item.name === name);
+      return employee ? employeeLabel(employee) : name;
+    }
+
+    function clientSearchBar() {
+      const value = escapeHtml(state.search);
+      return `
+        <section class="app-search" aria-label="Zoeken binnen ABC Metaal">
+          <button id="openSearch" class="search-trigger" type="button">${value || "Zoeken..."}</button>
+          ${state.search ? '<button type="button" data-search-suggest="">Wis</button>' : ""}
+        </section>
+      `;
+    }
+
+    function clientMavpActionLabel(employee) {
+      return hasOpenMavpAction(employee) ? "Open M-AVP" : "Bekijk M-AVP";
+    }
+
+    function clientMavpReport(employee) {
+      const active = activeMavp(employee);
+      const rows = [
+        ["Medewerker", employeeLabel(employee)],
+        ["Functie", employee.role],
+        ["Uren per week", employee.hours],
+        ["M-AVP versie", active.version],
+        ["Status", mavpStatusLabel(active.status)],
+        ["Plaatsing", placementStatus(employee)]
+      ];
+      if (employee.mavp.pending && employee.placement.status === "active") {
+        rows.push(["Context", `De actieve plaatsing rust op ${placementBasisLabel(employee)}. Deze M-AVP is een nieuwe versie.`]);
+      }
+      rows.push(["Actie", hasOpenMavpAction(employee) ? "Bekijken en waar nodig ondertekenen" : "Alleen bekijken"]);
+
+      return `
+        ${table(["Onderdeel", "Waarde"], rows)}
+        <p class="muted">Alleen bekijken. Downloaden is niet beschikbaar in de klantomgeving.</p>
+      `;
+    }
+
+    function clientAvpReport() {
+      const status = state.scenario === "avp-progress" || state.scenario === "client-action" ? "Niet getekend" : "Getekend";
+      return `
+        ${table(["Onderdeel", "Waarde"], [
+          ["Klant", "ABC Metaal B.V."],
+          ["Versie", status === "Niet getekend" ? "v2.1" : "v2.0"],
+          ["Status", status],
+          ["Actie", status === "Niet getekend" ? "Bekijken of ondertekenen" : "Bekijken"]
+        ])}
+        <p class="muted">Alleen bekijken en ondertekenen. Downloaden is niet beschikbaar in de klantomgeving.</p>
+      `;
+    }
+
+    function searchIndex() {
+      const placementItems = employees.map((employee) => ({
+        type: "placement",
+        label: "Plaatsing",
+        title: employeeLabel(employee),
+        meta: `${employee.role} - ${employee.hours}`,
+        status: placementStatus(employee),
+        date: placementStartLabel(employee),
+        archived: false,
+        body: "Opent plaatsing voor deze medewerker."
+      }));
+
+      const mavpItems = employees.map((employee) => ({
+        type: "mavp",
+        label: "M-AVP",
+        title: `M-AVP ${employeeLabel(employee)}`,
+        meta: `${employee.role} - ${mavpPlainText(employee)}`,
+        status: mavpPlainText(employee),
+        date: "2026",
+        archived: false,
+        body: "Opent M-AVP voor deze medewerker."
+      }));
+
+      const documentItems = docsVisibleForCurrentEnvironment().map((doc) => ({
+        type: "document",
+        label: doc[1],
+        title: doc[0],
+        meta: personLabel(doc[2]),
+        status: doc[4],
+        date: doc[3],
+        archived: doc[4] === "Gearchiveerd",
+        body: `Opent document. Status: ${doc[4]}.`
+      }));
+
+      const avpItems = [
+        {
+          type: "avp",
+          label: "AVP",
+          title: "ABC Metaal B.V. - Arbeidsvoorwaardenprofiel",
+          meta: "Versie 1.2",
+          status: state.scenario === "avp-progress" || state.scenario === "client-action" ? "Niet getekend" : "Getekend",
+          date: "20-06-2025",
+          archived: false,
+          body: "Opent het arbeidsvoorwaardenprofiel."
+        },
+        {
+          type: "avp",
+          label: "AVP",
+          title: "ABC Metaal B.V. - Arbeidsvoorwaardenprofiel v1.0",
+          meta: "Oude versie",
+          status: "Gearchiveerd",
+          date: "10-03-2025",
+          archived: true,
+          body: "Opent gearchiveerde AVP-versie."
+        }
+      ];
+
+      return [...avpItems, ...placementItems, ...mavpItems, ...documentItems];
+    }
+
+    function searchMatches(item) {
+      const term = state.search.trim().toLowerCase();
+      const matchesFilter = state.searchFilter === "all" || item.type === state.searchFilter;
+      const matchesArchive = state.includeArchive || !item.archived;
+      const haystack = [item.label, item.title, item.meta, item.status, item.date].join(" ").toLowerCase();
+      return matchesFilter && matchesArchive && (!term || haystack.includes(term));
+    }
+
+    function renderSearchDialog() {
+      const filters = [
+        ["all", "Alles"],
+        ["avp", "AVP"],
+        ["mavp", "M-AVP's"],
+        ["placement", "Plaatsingen"],
+        ["document", "Documenten"]
+      ];
+      searchDialogInput.value = state.search;
+      searchArchive.checked = state.includeArchive;
+      searchFilters.innerHTML = filters.map(([key, label]) => `
+        <button type="button" data-search-filter="${key}"${state.searchFilter === key ? ' aria-current="page"' : ""}>${label}</button>
+      `).join("");
+
+      const results = searchIndex().filter(searchMatches).slice(0, 12);
+      searchResults.innerHTML = results.length ? results.map((item, index) => `
+        <button class="search-result" type="button" data-search-open="${index}" data-title="${escapeHtml(item.title)}" data-body="${escapeHtml(item.body)}">
+          <span class="pill">${escapeHtml(item.label)}</span>
+          <span>
+            <strong>${escapeHtml(item.title)}</strong><br />
+            <span class="search-meta">${escapeHtml(item.meta)} - ${escapeHtml(item.status)} - ${escapeHtml(item.date)}</span>
+          </span>
+          <span aria-hidden="true">Open</span>
+        </button>
+      `).join("") : `<p class="muted">Geen resultaten.</p>`;
+    }
+
+    function openSearchDialog() {
+      renderSearchDialog();
+      searchDialog.showModal();
+      searchDialogInput.focus();
+      searchDialogInput.select();
+    }
+
+    function changeRows(items = changes) {
+      return items.map((change) => [
+        `<strong>${change.title}</strong><br><span class="muted">${change.source} - ${change.customer}</span>`,
+        change.classification,
+        change.route,
+        change.status,
+        change.impact,
+        actionButton("Open", change.title, `Route: ${change.route}. Volgende stap: ${change.next}.`)
+      ]);
+    }
+
+    function changeSummary(change = changes[0]) {
+      return `
+        <section>
+          <h2>${change.title}</h2>
+          <p><span class="pill">${change.source}</span> <span class="pill">${change.classification}</span> <span class="pill">${change.status}</span></p>
+          <p>${change.impact}</p>
+          <p class="muted">CW is geen losse impactcategorie; een nieuwe Componentenwijzer volgt automatisch uit een nieuwe M-AVP-versie.</p>
+        </section>
+      `;
+    }
+
+    function routeExplainer() {
+      return `
+        <section>
+          <h2>Routering wijziging</h2>
+          ${table(["Stap", "Eigenaar", "Betekenis", "Effect"], [
+            ["Intake", "AM", "Bron/context vastleggen en klantcontact voeren", "Impact-preview klaarzetten"],
+            ["Inhoud", "HR-admin", "Arbeidsvoorwaardelijke impact beoordelen", "Route bevestigen of wijzigen"],
+            ["Governance", "TM", "Alleen bij override, akkoord via bron of stilzwijgend akkoord", "Fiat of terug naar AM/HR"],
+            ["Opvolging", "AM", "Klant informeren, laten tekenen of vervolgstap afspreken", "Wijziging sluiten of klantactie openzetten"]
+          ])}
+        </section>
+      `;
+    }
+
+    function demoContextText() {
+      if (state.environment === "client") {
+        const byScenario = {
+          normal: "Klantcontext: inbox als startpunt. De klant ziet alleen wat er nu nodig is.",
+          "avp-progress": "De gestarte AVP-uitvraag kan worden hervat onder AVP.",
+          "mavp-open": "Openstaande M-AVP's vragen klantactie per medewerker.",
+          "documents-review": "Documenten staan op wacht voor beoordeling door TecqGroep.",
+          "client-upload-change": "De klantmelding is aangeleverd en staat in behandeling.",
+          "client-action": "De klant beoordeelt een aangepaste AVP en kan ondertekenen.",
+          "all-good": "Geen open klantacties."
+        };
+        return byScenario[state.scenario] || "Geen demo-uitleg beschikbaar voor deze klantstatus.";
+      }
+
+      const byScenario = {
+        normal: "Interne context: reguliere werkdag met mix van acties.",
+        "cao-change": "HR duidt centrale wijziging; AM's krijgen klantgerichte impact.",
+        "client-upload-change": "Klantupload komt binnen via AM-intake. HR duidt arbeidsvoorwaardelijke impact; AM volgt extern op.",
+        "fiat-needed": "Governance-route vraagt TM-fiat; geen klanttekening nodig.",
+        "client-action": "Klantactie staat open voor bekijken en ondertekenen.",
+        "system-check": "Systeemcontrole staat open voordat vervolg mogelijk is.",
+        "new-cw-placement": "Nieuwe M-AVP-versie heeft automatisch CW-vervolg en daarna plaatsingsbewijs-opvolging.",
+        "all-good": "Geen blokkades; alleen reguliere opvolging."
+      };
+      return byScenario[state.scenario] || "Geen demo-uitleg beschikbaar voor deze interne status.";
+    }
+
+    function renderClientInbox() {
+      const account = currentClientAccount();
+      const scenario = state.scenario;
+      const inboxRows = scenario === "all-good"
+        ? [["Vandaag", "Geen actie nodig", "ABC Metaal B.V.", "Op orde", ""]]
+        : [
+          ["Nu", "Rond het arbeidsvoorwaardenprofiel af", "ABC Metaal B.V.", "Niet getekend", actionButton("Open AVP", "Arbeidsvoorwaardenprofiel", "opent het AVP tekenmoment.")],
+          ["Vandaag", "Controleer M-AVP", "Karim (12-07-'89)", "Niet getekend", actionButton("Open M-AVP", "M-AVP Karim (12-07-'89)", "opent het M-AVP rapport voor Karim.")],
+          ["Vandaag", "Bekijk wijziging", "Arbeidsvoorwaardenprofiel", "Handtekening gevraagd", actionButton("Bekijk wijziging", "Arbeidsvoorwaardenprofiel", "klant ziet wat verandert en kan ondertekenen als dat nodig is.")],
+          ["12 mei", "Volg melding", "Beoordelingsrapport Karim Q1", "In behandeling", actionButton("Open status", "Document in behandeling", "TecqGroep beoordeelt deze upload.")]
+        ];
+
+      return `
+        <h1>Welkom terug, ${account.name}</h1>
+        <p class="page-intro">Open acties en berichten voor ABC Metaal B.V.</p>
+        <section>
+          <h2>Inbox</h2>
+          ${table(["Wanneer", "Wat moet ik doen?", "Waarvoor?", "Status", "Actie"], inboxRows)}
+        </section>
+        <section>
+          <h2>Kennisgevingen</h2>
+          ${table(["Datum", "Onderwerp", "Status"], [
+            ["24 mei", "Aanpassing verwerkt in reiskostenregeling", "<span class='pill'>Gelezen na openen</span>"],
+            ["22 mei", "Nieuw document aangeleverd aan TecqGroep", "<span class='pill'>In behandeling</span>"]
+          ])}
+        </section>
+      `;
+    }
+
+    function renderClientAvp() {
+      const isFirstOrProgress = state.scenario === "avp-progress";
+      const isClientAction = state.scenario === "client-action";
+      const status = isFirstOrProgress || isClientAction ? "Niet getekend" : "Getekend";
+      const action = status === "Niet getekend" ? "Bekijken / ondertekenen" : "Bekijken";
+      const version = isFirstOrProgress || isClientAction ? "v2.1" : "v2.0";
+      return `
+        <h1>Arbeidsvoorwaardenprofiel</h1>
+        <p class="page-intro">Het klantbrede arbeidsvoorwaardenprofiel van ABC Metaal B.V.</p>
+        <section class="${status === "Niet getekend" ? "notice" : "success"}">
+          <h2>AVP ${version}</h2>
+          <p>${isFirstOrProgress
+            ? "Rond de gestarte AVP-uitvraag af."
+            : isClientAction
+              ? "Er staat een update klaar om te bekijken en te ondertekenen."
+              : "Getekend en actief."}</p>
+          <p class="row">
+            ${actionButton(action, "Arbeidsvoorwaardenprofiel", "Opent het AVP rapport. Je kunt bekijken en waar nodig ondertekenen.")}
+            ${status === "Niet getekend" ? actionButton("Ondertekenaar aanwijzen", "Ondertekenaar aanwijzen", "Wijs een klant-gebruiker of klant-admin aan als ondertekenaar voor deze AVP.") : ""}
+          </p>
+        </section>
+        <section>
+          <h2>Huidige AVP</h2>
+          ${table(["Naam", "Versie", "Status", "Actie"], [
+            ["ABC Metaal B.V. - AVP", version, status, actionButton(action, "Arbeidsvoorwaardenprofiel", "Opent het AVP dossier.")]
+          ])}
+        </section>
+        <section>
+          <h2>Archief</h2>
+          ${table(["Naam", "Versie", "Datum", "Status", "Actie"], [
+            ["ABC Metaal B.V. - AVP", "v1.0", "20 jun 2024", "Gearchiveerd", actionButton("Bekijken", "Arbeidsvoorwaardenprofiel", "Opent gearchiveerd AVP rapport.")]
+          ])}
+        </section>
+      `;
+    }
+
+    function renderClientPlacements() {
+      return `
+        <h1>Plaatsingen</h1>
+        <section>
+          <h2>Overzicht plaatsingen</h2>
+          <label class="row"><input type="checkbox" /> Toon ook archief</label>
+          ${table(["Naam", "Start", "Einde", "Status", "Actie"], filteredEmployees().filter((employee) => employee.placement.status !== "waiting-for-mavp").map((employee) => [
+            `<strong>${employeeLabel(employee)}</strong><br><span class="muted">${employee.role} - ${employee.hours}</span>`,
+            placementStartLabel(employee),
+            placementEndLabel(employee),
+            `<span class="pill">${placementStatus(employee)}</span>`,
+            `<button type="button" data-open-employee="${employee.id}">Bekijk medewerker</button>`
+          ]))}
+        </section>
+      `;
+    }
+
+    function renderClientMavps() {
+      return `
+        <h1>M-AVP</h1>
+        <p class="page-intro">Medewerker-specifieke arbeidsvoorwaardenprofielen.</p>
+        <section>
+          <h2>Overzicht M-AVP's</h2>
+          ${table(["Medewerker", "Functie", "Versie", "Status", "Actie"], filteredEmployees().map((employee) => {
+            const mavp = activeMavp(employee);
+            return [
+              `<strong>${employeeLabel(employee)}</strong>`,
+              `${employee.role} - ${employee.hours}`,
+              `<span class="pill">${mavp.version}</span>`,
+              mavpStatusLabel(mavp.status),
+              actionButton(clientMavpActionLabel(employee), `M-AVP ${employeeLabel(employee)}`, "Bekijk het M-AVP rapport. Downloaden is niet beschikbaar.")
+            ];
+          }))}
+        </section>
+      `;
+    }
+
+    function renderClientEmployeeDetail() {
+      const employee = selectedEmployee();
+      const statusText = hasOpenMavpAction(employee) ? "M-AVP staat klaar" : "M-AVP is verwerkt";
+      const statusAction = hasOpenMavpAction(employee) ? "Open M-AVP" : "Bekijk M-AVP";
+      const mavp = activeMavp(employee);
+
+      return `
+        <h1>${employee.name}</h1>
+        <p class="page-intro">${displayBirth(employee.birth)} - ${employee.role} - M-AVP: ${mavpDisplay(employee)}</p>
+        <p><button type="button" data-view="client-mavps">Terug naar M-AVP</button></p>
+
+        <section>
+          <h2>${statusText}</h2>
+          ${table(["Versie", "Status", "Actie"], [
+            [mavp.version, mavpStatusLabel(mavp.status), actionButton(statusAction, `M-AVP ${employeeLabel(employee)}`, "Opent M-AVP.")]
+          ])}
+        </section>
+
+        <section>
+          <h2>Plaatsing</h2>
+          ${table(["Start", "Einde", "Status"], [
+            [placementStartLabel(employee), placementEndLabel(employee), `<span class="pill">${placementStatus(employee)}</span>`]
+          ])}
+        </section>
+
+        <section>
+          <h2>Documenten</h2>
+          ${table(["Document", "Status", "Actie"], [
+            [`M-AVP ${employee.name}`, mavpStatusLabel(mavp.status), actionButton(statusAction, `M-AVP ${employeeLabel(employee)}`, "Opent M-AVP.")],
+            [`CV ${employee.name}`, "Geüpload", actionButton("Open", `CV ${employeeLabel(employee)}`, "Opent CV.")]
+          ])}
+        </section>
+
+        <section>
+          <h2>Persoonsgegevens</h2>
+          ${table(["Veld", "Waarde"], [
+            ["Geboortedatum", displayBirth(employee.birth)],
+            ["Functie", employee.role],
+            ["Uren per week", employee.hours],
+            ["Start plaatsing", placementStartLabel(employee)],
+            ["Plaatsingsstatus", `<span class="pill">${placementStatus(employee)}</span>`]
+          ])}
+        </section>
+      `;
+    }
+
+    function renderClientDocs() {
+      const activeFilter = state.scenario === "documents-review" && state.docFilter === "all" ? "uploads" : state.docFilter;
+      const filter = activeFilter === "parify" ? "Parify Docs" : activeFilter === "uploads" ? "Upload" : "";
+      const rows = clientVisibleDocs().filter((doc) => !filter || doc[1] === filter)
+        .map((doc) => [...doc, actionButton("Open", doc[0], `opent document. Status: ${doc[4]}.`)]);
+
+      return `
+        <h1>Dossiercentrum</h1>
+        <section>
+          <p class="row">${actionButton("Aanleveren", "Aanleveren", "Opent de aanlever-flow. Uploaden gebeurt niet rechtstreeks in Dossiercentrum.")}</p>
+          <div class="row" role="tablist" aria-label="Document tabs">
+            <button type="button" data-doc-filter="all"${activeFilter === "all" ? ' aria-current="page"' : ""}>Alle</button>
+            <button type="button" data-doc-filter="parify"${activeFilter === "parify" ? ' aria-current="page"' : ""}>Parify Docs</button>
+            <button type="button" data-doc-filter="uploads"${activeFilter === "uploads" ? ' aria-current="page"' : ""}>Uploads</button>
+          </div>
+          <h2>Overzicht documenten</h2>
+          <label class="row"><input type="checkbox" /> Toon ook archief</label>
+          ${table(["Document", "Type", "Naam", "Datum", "Status", "Actie"], rows)}
+        </section>
+      `;
+    }
+
+    function renderClientChangeSubmit() {
+      return `
+        <h1>Aanleveren</h1>
+        <section>
+          <div class="simple-form">
+            <label>Onderwerp
+              <input value="Nieuw personeelshandboek ABC Metaal" />
+            </label>
+            <label>Soort
+              <select>
+                <option>Document</option>
+                <option>Wijziging</option>
+              </select>
+            </label>
+            <label>Gekoppeld aan
+              <select>
+                <option>ABC Metaal B.V. algemeen</option>
+                <option>Karim (12-07-'89)</option>
+                <option>Anouk (03-04-'94)</option>
+                <option>Geen koppeling / weet ik niet</option>
+              </select>
+            </label>
+            <label>Bestand toevoegen
+              <input type="file" />
+            </label>
+            <label>Toelichting
+              <textarea rows="4">Er is een nieuw personeelshandboek vastgesteld. Graag beoordelen wat dit betekent voor de lopende plaatsingen.</textarea>
+            </label>
+          </div>
+          <p class="row">
+            ${actionButton("Aanleveren", "Aangeleverd", "TecqGroep ontvangt dit en neemt het in behandeling.")}
+          </p>
+        </section>
+      `;
+    }
+
+    function renderClientUsers() {
+      const isClientAdmin = state.role === "client-admin";
+      if (!isClientAdmin) {
+        return `
+          <h1>Gebruikersbeheer</h1>
+          <section class="notice">
+            <h2>Alleen beschikbaar voor klant-admin</h2>
+            <p>Vraag je klant-admin om gebruikersbeheer of laat TecqGroep een wijziging verwerken.</p>
+          </section>
+        `;
+      }
+      return `
+        <h1>Gebruikersbeheer</h1>
+        <section>
+          <h2>Gebruikers ABC Metaal</h2>
+          ${table(["Naam", "Rol", "Status", "Actie"], [
+            ["Susanna Linker", "Klant-gebruiker", "Actief", actionButton("Wijzig", "Gebruiker wijzigen", "Naam, e-mailadres, rol of toegang aanpassen.")],
+            ["Tonnie van Dijk", "Klant-gebruiker · kan ondertekenen", "Actief", actionButton("Wijzig", "Gebruiker wijzigen", "Naam, e-mailadres, rol of toegang aanpassen.")],
+            ["Bart de Vries", "Klant-admin", "Actief", actionButton("Wijzig", "Gebruiker wijzigen", "Deze klant-admin kan alleen worden gedegradeerd of gedeactiveerd als er minimaal één andere actieve klant-admin overblijft.")]
+          ])}
+          <p class="row">
+            ${actionButton("Gebruiker uitnodigen", "Gebruiker uitnodigen", "Nieuwe klant-gebruiker of klant-admin toevoegen.")}
+          </p>
+          <p class="muted">Er moet altijd minimaal 1 actieve klant-admin overblijven.</p>
+        </section>
+      `;
+    }
+
+    function renderClientHelp() {
+      return `
+        <h1>Help & Contact</h1>
+        <section>
+          <h2>Rik Heijmen</h2>
+          <p>Jouw contactpersoon bij TecqGroep</p>
+          <p class="row">
+            ${actionButton("E-mail", "E-mail", "Start een e-mail aan Rik Heijmen.")}
+            ${actionButton("Bellen", "Bellen", "Toont telefooncontact.")}
+          </p>
+        </section>
+        <section>
+          <h2>Veelgestelde vragen</h2>
+          <details>
+            <summary>Wat is een arbeidsvoorwaardenprofiel (AVP)?</summary>
+            <p>Het AVP beschrijft de arbeidsvoorwaarden van ABC Metaal die relevant zijn voor plaatsingen.</p>
+          </details>
+          <details>
+            <summary>Wat is een M-AVP?</summary>
+            <p>Een M-AVP past het AVP toe op één persoon en één functie.</p>
+          </details>
+          <details>
+            <summary>Hoe onderteken ik een AVP of M-AVP?</summary>
+            <p>Open het rapport vanuit je Inbox of de AVP/M-AVP-pagina en volg de ondertekenstap.</p>
+          </details>
+          <details>
+            <summary>Hoe lever ik een document aan?</summary>
+            <p>Ga naar Aanleveren en voeg het document toe. TecqGroep neemt het daarna in behandeling.</p>
+          </details>
+        </section>
+      `;
+    }
+
+    function renderInternalDashboard() {
+      return `
+        <h1>AM Inbox</h1>
+        <section class="${state.scenario === "system-check" ? "danger" : ""}">
+          <h2>Nu doen</h2>
+          ${table(["Wanneer", "Klant", "Wat", "Actie"], [
+            ["Nu", "ABC Metaal", "Plaatsingsbewijs Karim uploaden", actionButton("Open Karim", "Karim", "opent intern medewerkerdetail.")],
+            ["Nu", "ABC Metaal", "Nieuw personeelshandboek intake afronden", actionButton("Open intake", "Wijziging intake", "AM legt bron/context vast en zet impact-preview klaar voor HR.")],
+            ["Sinds 24-4", "ABC Metaal", "Anouk - M-AVP niet geopend", actionButton("Open klant", "ABC Metaal", "opent klantdetail voor opvolging.")],
+            ["Sinds 22-4", "Nolian", "AVP-mail geopend, geen reactie", actionButton("Bekijk", "Wacht op klant", "AM bepaalt of bellen/mailen nodig is.")]
+          ])}
+        </section>
+        <section>
+          <h2>Wijzigingen in opvolging</h2>
+          ${table(["Wijziging", "Beoordeling", "Route", "Status", "Impact", "Actie"], changeRows(changes.slice(0, 3)))}
+        </section>
+        <section>
+          <h2>Activiteit</h2>
+          ${table(["Datum", "Gebeurtenis", "Door"], [
+            ["Vandaag", "Document ontvangen voor Karim", "Rik"],
+            ["Gisteren", "Reminder handmatig verstuurd voor Anouk", "Rik"],
+            ["28 apr", "M-AVP Bram afgerond namens klant", "Marieke"]
+          ])}
+        </section>
+      `;
+    }
+
+    function renderAmChanges() {
+      return `
+        <h1>Wijzigingen</h1>
+        <section class="notice">
+          <h2>AM intake en opvolging</h2>
+          <p>AM registreert bronnen, onderhoudt klantcontact en volgt vervolgacties op. HR-admin bevestigt de arbeidsvoorwaardelijke route.</p>
+        </section>
+        <section>
+          <h2>Open wijzigingen</h2>
+          ${table(["Wijziging", "Beoordeling", "Route", "Status", "Impact", "Actie"], changeRows())}
+        </section>
+        ${routeExplainer()}
+      `;
+    }
+
+    function renderAmClassify() {
+      const change = state.scenario === "client-upload-change" ? changes[2] : changes[1];
+      return `
+        <h1>Wijziging intake</h1>
+        <p class="page-intro">AM legt de bron en klantcontext vast. HR beoordeelt de arbeidsvoorwaardelijke impact.</p>
+        ${changeSummary(change)}
+        <section class="split">
+          <article>
+            <h2>Impact-preview</h2>
+            ${table(["Object", "Mogelijke impact", "Vervolg"], [
+              ["AVP ABC Metaal", "Personeelshandboek raakt reiskosten", "HR beoordeelt inhoud"],
+              ["M-AVP Karim", "Mogelijke nieuwe versie", "CW volgt automatisch"],
+              ["M-AVP Anouk", "Mogelijke nieuwe versie", "CW volgt automatisch"],
+              ["Plaatsing Karim", "Nieuw plaatsingsbewijs na verwerking", "AM volgt op"]
+            ])}
+          </article>
+          <article>
+            <h2>Intake door AM</h2>
+            <label>Voorstel route
+              <select>
+                <option>Arbeidsvoorwaardelijke beoordeling door HR</option>
+                <option>Administratief verwerken binnen kaders</option>
+                <option>Klantactie voorbereiden</option>
+                <option>Governance/override naar TM</option>
+              </select>
+            </label>
+            <label>Klantcontext
+              <textarea rows="5">Susanna heeft een nieuw personeelshandboek aangeleverd. AM heeft telefonisch afgestemd dat HR inhoudelijke impact beoordeelt.</textarea>
+            </label>
+            <p class="row">
+              ${actionButton("Naar HR sturen", "Naar HR", "HR-admin bevestigt impact en route.")}
+              ${actionButton("Klant bellen", "Klantcontact", "AM legt overleg vast en plant vervolgstap.")}
+              ${actionButton("Opslaan als intake", "Intake opgeslagen", "Impact-preview blijft beschikbaar voor HR.")}
+            </p>
+          </article>
+        </section>
+        <section>
+          <h2>Na inhoudelijke bevestiging</h2>
+          ${table(["Object", "Actie", "Status"], [
+            ["M-AVP Karim", "Nieuwe versie voorbereiden", "Na HR-besluit"],
+            ["Componentenwijzer Karim", "Volgt automatisch uit M-AVP", "Intern"],
+            ["Plaatsingsbewijs", "Uploaden na verwerking", "AM opvolging"]
+          ])}
+        </section>
+      `;
+    }
+
+    function renderAmAssisted() {
+      return `
+        <h1>AM assisted route</h1>
+        <section class="notice">
+          <h2>AM helpt of vult namens klant</h2>
+          <p>De inhoud volgt de AVP-uitvraag. De klant tekent alleen het eindrapport. Bij heropenen ontstaat altijd een wijziging die intern wordt beoordeeld.</p>
+        </section>
+        <section>
+          <h2>Routes</h2>
+          ${table(["Startactie", "Wat gebeurt er", "Controle"], [
+            ["Nieuwe AVP assisted", "AM vult AVP-uitvraag in namens klant", "Klant tekent eindrapport"],
+            ["AVP heropenen", "Wijziging aanmaken vanuit bestaande AVP", "HR beoordeelt inhoudelijke route"],
+            ["Correctie starten", "Correctie zonder klanttekening", "TM fiat als governance nodig is"],
+            ["Klant vroeg hulp", "AM neemt context over", "Klant blijft eindverantwoordelijk voor tekenen"]
+          ])}
+        </section>
+        <section>
+          <h2>Open assisted dossiers</h2>
+          ${table(["Klant", "Object", "Status", "Volgende stap", "Actie"], [
+            ["ABC Metaal", "AVP v2.0", "Heropenen gevraagd", "Intake afronden", actionButton("Open intake", "Intake", "Opent de intake voor AM.")],
+            ["Nolian", "AVP 2026", "Namens klant bezig", "Eindrapport klaarzetten", actionButton("Open", "AM assisted", "opent AVP-uitvraag in assisted context.")],
+            ["Spermo B.V.", "M-AVP Sanne", "Correctieconcept", "Naar TM", actionButton("Naar TM", "Fiat", "stuurt correctie naar TM.")]
+          ])}
+        </section>
+      `;
+    }
+
+    function renderInternalCwOverview() {
+      return `
+        <h1>Componentenwijzer</h1>
+        <section class="notice">
+          <h2>Intern overzicht</h2>
+          <p>Componentenwijzers zijn intern. Ze worden automatisch gemaakt vanuit een definitieve M-AVP en zijn niet zichtbaar voor de klant.</p>
+        </section>
+        <section>
+          <h2>Overzicht Componentenwijzers</h2>
+          ${table(["Medewerker", "Klant", "Functie", "M-AVP", "Componentenwijzer", "Status", "Datum", "Actie"], componentGuides.map((cw) => [
+            cw[0], cw[1], cw[2], cw[3], cw[4], cw[5], cw[6], actionButton("Open CW", "Componentenwijzer", "opent intern CW-detail.")
+          ]))}
+        </section>
+        <section>
+          <h2>Versies</h2>
+          ${table(["Medewerker", "Huidige versie", "Oude versies", "Export"], [
+            ["Karim (12-07-'89)", "CW v1.1", "v1.0", actionButton("Export XLS", "CW export", "AM/HR exporteert XLS.")],
+            ["Anouk (03-04-'94)", "CW v1.0", "-", actionButton("Export XLS", "CW export", "AM/HR exporteert XLS.")],
+            ["Bram (21-09-'81)", "CW v1.0", "-", actionButton("Export XLS", "CW export", "AM/HR exporteert XLS.")]
+          ])}
+        </section>
+      `;
+    }
+
+    function renderInternalCwDetail() {
+      return `
+        <h1>Componentenwijzer Karim</h1>
+        <section class="split">
+          <article>
+            <h2>Basis</h2>
+            ${table(["Onderdeel", "Waarde"], [
+              ["Medewerker", "Karim (12-07-'89)"],
+              ["Klant", "ABC Metaal"],
+              ["Functie", "Elektromonteur"],
+              ["Bron", "M-AVP v1.0"],
+              ["Versie", "CW v1.1"]
+            ])}
+          </article>
+          <article>
+            <h2>Acties</h2>
+            <p class="row">
+              ${actionButton("Export XLS", "CW export", "Downloadt de componentenwijzer als XLS.")}
+              ${actionButton("Opslaan als nieuwe versie", "Nieuwe CW-versie", "Wijzigingen worden immutable opgeslagen.")}
+              ${actionButton("Bekijk oude versies", "CW-versies", "AM ziet eerdere CW-versies.")}
+            </p>
+            <p class="muted">Aanpassingen in mapping of calculatieregels werken niet retroactief; ze gelden voor nieuwe CW-versies.</p>
+          </article>
+        </section>
+        <section>
+          <h2>Inzettoeslag</h2>
+          ${table(["Component", "Gevonden in M-AVP", "Berekening", "Resultaat"], [
+            ["Ploegentoeslag", "Vaste ploegendienst", "8% over basisloon", "EUR 1,08"],
+            ["Reiskosten", "Personeelshandboek", "Separate declaratie", "Vastleggen"],
+            ["Bereikbaarheidsvergoeding", "Niet gemapt", "Naar HR Niet gevonden", "Open"]
+          ])}
+        </section>
+        <section>
+          <h2>Sluitstuk</h2>
+          ${table(["Hoofdstuk", "Uitkomst", "Actie"], [
+            ["Declaratie", "Reiskosten vastgelegd", actionButton("Open", "Declaratie", "opent hoofdstuk.")],
+            ["Separate facturatie", "Geen aparte facturatie", actionButton("Open", "Facturatie", "opent hoofdstuk.")],
+            ["Overige vastlegging", "Gereedschapsregeling vastgelegd", actionButton("Open", "Overig", "opent hoofdstuk.")]
+          ])}
+        </section>
+      `;
+    }
+
+    function renderTmDashboard() {
+      return `
+        <h1>TM Inbox</h1>
+        <section>
+          <h2>Governance en overrides</h2>
+          ${table(["Sinds", "AM", "Klant", "Type", "Waarom", "Actie"], [
+            ["Vandaag", "Rik", "ABC Metaal", "Akkoord via bron", "Klant bevestigde per mail, geen formele handtekening", actionButton("Beoordeel", "Akkoord via bron", "TM ziet bron, reden en route.")],
+            ["Gisteren", "Marieke", "Spermo B.V.", "Stilzwijgend akkoord", "Geen reactie na opvolging", actionButton("Beoordeel", "Stilzwijgend akkoord", "TM beoordeelt governance route.")],
+            ["2 dagen", "Rik", "Nolian", "Override", "Afwijking van systeemvoorstel", actionButton("Open", "Override", "TM kan fiatteren of terugsturen.")]
+          ])}
+        </section>
+        <section>
+          <h2>Teambeeld</h2>
+          ${table(["AM", "Klanten", "Wacht op klant", "Wacht op TM", "Systeemcontrole"], [
+            ["Rik Heijmen", "12", "3", "2", "1"],
+            ["Marieke", "9", "1", "1", "0"],
+            ["Sander", "8", "4", "0", "0"]
+          ])}
+        </section>
+      `;
+    }
+
+    function renderTmApprovals() {
+      return `
+        <h1>Fiat en overrides</h1>
+        <section>
+          <h2>Open governance-items</h2>
+          ${table(["Route", "Klant", "Object", "Waarom", "Actie"], [
+            ["Akkoord via bron", "ABC Metaal", "AVP v2.0", "E-mail van tekenbevoegde beschikbaar", actionButton("Open", "Akkoord via bron", "opent fiat detail.")],
+            ["Stilzwijgend akkoord", "Nolian", "M-AVP Ruben", "AM heeft opvolging vastgelegd", actionButton("Open", "Stilzwijgend akkoord", "opent fiat detail.")],
+            ["Override", "Spermo B.V.", "Wijziging reiskosten", "HR-route wijkt af van systeemvoorstel", actionButton("Open", "Override", "opent override detail.")]
+          ])}
+        </section>
+        <section class="notice">
+          <h2>Beslisregel</h2>
+          <p>TM is geen standaard bottleneck. TM fiatteert governance-routes, akkoord via bron, stilzwijgend akkoord en expliciete overrides.</p>
+        </section>
+      `;
+    }
+
+    function renderTmReview() {
+      return `
+        <h1>Fiat detail</h1>
+        ${changeSummary(changes[1])}
+        <section class="split">
+          <article>
+            <h2>Onderbouwing</h2>
+            <p>AM legt klantcontact vast. HR heeft de arbeidsvoorwaardelijke inhoud beoordeeld. TM beoordeelt alleen de governance-route.</p>
+            ${table(["Check", "Waarde"], [
+              ["Klant-handtekening aanwezig?", "Nee"],
+              ["Bron of opvolging vastgelegd?", "Ja"],
+              ["HR-inhoud akkoord?", "Ja"],
+              ["CW", "Volgt automatisch uit M-AVP"]
+            ])}
+          </article>
+          <article>
+            <h2>Besluit</h2>
+            <label>Besluit
+              <select>
+                <option>Goedkeuren</option>
+                <option>Terug naar AM</option>
+                <option>Doorspelen naar HR</option>
+              </select>
+            </label>
+            <label>Notitie <textarea rows="5">Akkoord met route, bron is voldoende vastgelegd.</textarea></label>
+            <p class="row">
+              ${actionButton("Goedkeuren", "Goedgekeurd", "Correctie mag worden verwerkt. Audit-event wordt vastgelegd.")}
+              ${actionButton("Terug naar AM", "Terug naar AM", "AM moet onderbouwing aanpassen.")}
+            </p>
+          </article>
+        </section>
+      `;
+    }
+
+    function renderTmTeam() {
+      return `
+        <h1>Teamoverzicht</h1>
+        <section>
+          <h2>AM ondersteuning</h2>
+          ${table(["AM", "Open acties", "Wacht klant", "Wacht TM", "Systeemcontrole", "Actie"], [
+            ["Rik Heijmen", "12", "3", "2", "1", actionButton("Bekijk", "Rik", "opent AM-detail.")],
+            ["Marieke", "7", "1", "1", "0", actionButton("Bekijk", "Marieke", "opent AM-detail.")],
+            ["Sander", "9", "4", "0", "0", actionButton("Bekijk", "Sander", "opent AM-detail.")]
+          ])}
+        </section>
+      `;
+    }
+
+    function renderTmAudit() {
+      return `
+        <h1>Audit</h1>
+        <section>
+          <h2>Besluiten door teammanager</h2>
+          ${table(["Datum", "Besluit", "Object", "Door", "Reden"], [
+            ["24 mei", "Correctie goedgekeurd", "Karim M-AVP v1.1", "Jamie", "Geen klanttekening nodig"],
+            ["23 mei", "Route teruggestuurd", "Spermo AVP", "Jamie", "Impact onvoldoende onderbouwd"],
+            ["22 mei", "Override doorgespeeld naar HR", "Nolian AVP", "Jamie", "Politiek gevoelig"]
+          ])}
+        </section>
+      `;
+    }
+
+    function renderHrDashboard() {
+      return `
+        <h1>HR-admin Inbox</h1>
+        <section class="notice">
+          <h2>Arbeidsvoorwaardeninhoud</h2>
+          <p>HR bevestigt of wijzigt de route, beheert mapping en behandelt niet-gemapte onderdelen en TAP-aanvragen.</p>
+        </section>
+        <section>
+          <h2>Nu doen</h2>
+          ${table(["Wanneer", "Onderwerp", "Impact", "Actie"], [
+            ["Nu", "Nieuw personeelshandboek ABC Metaal beoordelen", "AVP + 3 M-AVP's", actionButton("Open impact", "Impactanalyse", "HR bevestigt of wijzigt de route.")],
+            ["Nu", "Niet gevonden: bereikbaarheidsvergoeding", "Mapping ontbreekt", actionButton("Open", "Niet gevonden", "HR koppelt aan mapping of maakt nieuwe regel.")],
+            ["Vandaag", "TAP aangevraagd voor Karim", "HR-admin", actionButton("Open TAP", "TAP", "HR genereert en verstuurt TAP.")]
+          ])}
+        </section>
+        <section>
+          <h2>Open wijzigingen</h2>
+          ${table(["Wijziging", "Beoordeling", "Route", "Status", "Impact", "Actie"], changeRows(changes.filter((change) => change.owner === "HR" || change.source === "HR")))}
+        </section>
+      `;
+    }
+
+    function renderHrCao() {
+      return `
+        <h1>CAO-wijzigingen</h1>
+        <section>
+          <h2>CAO-events</h2>
+          ${table(["CAO", "Ingangsdatum", "Samenvatting", "Impact", "Status", "Actie"], [
+            ["Metaal & Techniek", "1 juli 2026", "Reiskosten en inzettoeslag wijzigen", "18 klanten / 64 M-AVP's", "Klaar voor AM's", actionButton("Open", "CAO Metaal", "opent HR impact.")],
+            ["Bouw & Infra", "1 augustus 2026", "Nieuwe toeslagdefinitie", "6 klanten / 21 M-AVP's", "Concept", actionButton("Open", "CAO Bouw", "opent concept.")],
+            ["Transport", "1 januari 2027", "Jaarlijkse indexatie", "Nog niet berekend", "Te duiden", actionButton("Open", "CAO Transport", "opent duiding.")]
+          ])}
+        </section>
+      `;
+    }
+
+    function renderHrNewChange() {
+      return `
+        <h1>Wijziging duiden</h1>
+        <p class="page-intro">HR-admin vertaalt een bron of signaal naar arbeidsvoorwaardelijke impact. AM blijft eigenaar van intake, klantcontact en opvolging.</p>
+        <section class="notice">
+          <h2>Samenspel met AM</h2>
+          ${table(["Stap", "Eigenaar", "Wat gebeurt er"], [
+            ["Klant levert bron aan", "Klant", "Bijvoorbeeld nieuw personeelshandboek via Door geven."],
+            ["Intake en context", "AM", "AM controleert documenttype, spreekt klant waar nodig en zet impact-preview klaar."],
+            ["Arbeidsvoorwaardelijke duiding", "HR-admin", "HR bepaalt wat de bron betekent voor AVP, M-AVP en toekomstige Componentenwijzers."],
+            ["Opvolging", "AM", "AM informeert klant, laat tekenen waar nodig en bewaakt vervolgacties."]
+          ])}
+        </section>
+        <section class="split">
+          <article>
+            <h2>Bron en samenvatting</h2>
+            <label>Type
+              <select>
+                <option>CAO-wijziging</option>
+                <option>Wetgeving</option>
+                <option>Template/base value</option>
+                <option>Jaarlijkse AVP-rondgang</option>
+              </select>
+            </label>
+            <label>Titel <input value="CAO Metaal & Techniek - wijziging reiskosten per 1 juli" /></label>
+            <label>Samenvatting voor AM <textarea rows="5">Reiskostenvergoeding stijgt. Controleer per klant of personeelshandboek positief afwijkt.</textarea></label>
+            <label>Bron uploaden <input type="file" /></label>
+          </article>
+          <article>
+            <h2>Effect en notificatie</h2>
+            <label>Geraakte labels
+              <select multiple size="3">
+                <option selected>Maintec</option>
+                <option selected>Tecforce</option>
+                <option>Ateforce professionals</option>
+              </select>
+            </label>
+            <label>Notificatie
+              <select>
+                <option>Gericht naar geraakte AM's</option>
+                <option>Alle AM's</option>
+                <option>Alleen opslaan als concept</option>
+              </select>
+            </label>
+            <p class="row">
+              ${actionButton("Impact berekenen", "Impact", "toont geraakte klanten en M-AVP's. Componentenwijzers volgen automatisch.")}
+              ${actionButton("Concept opslaan", "Concept", "slaat HR-change event op.")}
+            </p>
+          </article>
+        </section>
+      `;
+    }
+
+    function renderHrImpact() {
+      return `
+        <h1>Impactoverzicht</h1>
+        ${changeSummary(changes[0])}
+        <section>
+          <h2>Geraakte klanten</h2>
+          ${table(["Klant", "AM", "AVP", "M-AVP's", "Voorstel", "HR-besluit", "Actie"], [
+            ["ABC Metaal", "Rik", "v2.0", "3", "Klantactie", "Te bevestigen", actionButton("Bevestig", "Route", "HR bevestigt of wijzigt de route.")],
+            ["Nolian", "Rik", "v1.4", "8", "Kennisgeving", "Te bevestigen", actionButton("Wijzig", "Route wijzigen", "HR wijzigt route of onderbouwing.")],
+            ["Spermo B.V.", "Marieke", "v1.1", "2", "Geen actie", "Akkoord", actionButton("Open", "Spermo impact", "opent klantimpact.")]
+          ])}
+        </section>
+        <section>
+          <h2>Doorzetten</h2>
+          <p class="row">
+            ${actionButton("Naar AM's sturen", "Naar AM's", "AM's krijgen interpreteerbare opvolging met klantimpact.")}
+            ${actionButton("Gerichte ronde plannen", "Ronde plannen", "plant jaarlijkse of CAO-gerelateerde heads-up.")}
+          </p>
+        </section>
+      `;
+    }
+
+    function renderHrNotFound() {
+      return `
+        <h1>Niet gevonden</h1>
+        <section>
+          <h2>CW-items zonder mapping</h2>
+          <p class="muted">Bewust uitgesloten of niet-van-toepassing items komen hier niet terug. Oplossingen gelden voor toekomstige mapping, niet retroactief.</p>
+          ${table(["Item", "Context", "Gevonden in", "Voorstel", "Actie"], [
+            ["Bereikbaarheidsvergoeding", "ABC Metaal / Karim", "M-AVP v1.0", "Inzettoeslag", actionButton("Koppel", "Mapping", "HR koppelt aan bestaande mapping of maakt nieuwe regel.")],
+            ["Gereedschapsbudget", "ABC Metaal / Bram", "M-AVP v1.0", "Declaratie", actionButton("Koppel", "Mapping", "HR verwerkt onbekend item.")],
+            ["Reisurenregeling", "Spermo / Sanne", "M-AVP v1.0", "Overige vastlegging", actionButton("Koppel", "Mapping", "HR verwerkt onbekend item.")]
+          ])}
+        </section>
+      `;
+    }
+
+    function renderHrBaseValues() {
+      return `
+        <h1>Mapping en grondslagen</h1>
+        <section>
+          <h2>Calculatieregels en grondslagen</h2>
+          ${table(["Categorie", "Waarde", "Laatst gewijzigd", "Gebruik", "Actie"], [
+            ["StiPP franchise", "2026 standaard", "24 mei", "Pensioenregels uitzendbranche", actionButton("Wijzig", "StiPP franchise", "Wijziging geldt voor toekomstige CW-versies.")],
+            ["Uitzendbranche CAO", "ABU/NBBU 2026", "21 mei", "Grondslag inzettoeslag", actionButton("Wijzig", "CAO grondslag", "HR past calculatieregel of grondslag aan.")],
+            ["Mapping inzettoeslag", "Maintec standaard", "7 mei", "CW basisberekening", actionButton("Open", "Mapping", "opent mappingregels.")]
+          ])}
+        </section>
+      `;
+    }
+
+    function renderHrTap() {
+      return `
+        <h1>TAP</h1>
+        <section>
+          <h2>TAP-aanvragen</h2>
+          ${table(["Datum", "Medewerker", "Aanvraag", "Status", "Actie"], [
+            ["Vandaag", "Karim (12-07-'89)", "Toelichting arbeidsvoorwaardenprofiel", "Open", actionButton("Genereer", "TAP genereren", "HR-admin genereert en verstuurt TAP.")],
+            ["Gisteren", "Anouk (03-04-'94)", "TAP opnieuw versturen", "In behandeling", actionButton("Open", "TAP", "opent TAP-aanvraag.")]
+          ])}
+        </section>
+      `;
+    }
+
+    function renderHrAudit() {
+      return `
+        <h1>Audit/afdwinging</h1>
+        <section class="notice">
+          <h2>Systeemcontroles</h2>
+          <p>Veel ongeldige routes worden voorkomen door validatie: geen M-AVP zonder definitieve AVP, geen CW zonder definitieve M-AVP en geen plaatsing actief zonder plaatsingsbewijs.</p>
+          ${table(["Object", "Controle", "Eigenaar", "Actie"], [
+            ["Karim plaatsing", "Plaatsingsbewijs nodig na nieuwe M-AVP/CW", "AM", actionButton("Open", "Plaatsingsbewijs", "opent opvolgstap.")],
+            ["ABC Metaal AVP", "Klantactie wacht op handtekening", "Klant", actionButton("Open", "Wacht op klant", "open klanttekening.")],
+            ["CAO Metaal", "Impact nog niet bevestigd door HR", "HR", actionButton("Open", "HR impact", "open impactoverzicht.")]
+          ])}
+        </section>
+        <section>
+          <h2>Audit events</h2>
+          ${table(["Datum", "Event", "Door", "Reden"], [
+            ["24 mei", "Correctie Karim goedgekeurd", "Jamie", "TM-fiat"],
+            ["24 mei", "CAO-event aangemaakt", "HR", "CAO update"],
+            ["23 mei", "AVP heropend", "Rik", "Correctie gestart"]
+          ])}
+        </section>
+      `;
+    }
+
+    function renderDirectorDashboard() {
+      return `
+        <h1>Directie dashboard</h1>
+        <section class="grid">
+          ${stat("Open items", "38")}
+          ${stat("Gem. reactietijd klant", "2,1 dagen")}
+          ${stat("Gem. doorlooptijd AM", "1,4 dagen")}
+          ${stat("TM-fiats deze week", "14")}
+        </section>
+        <section>
+          <h2>AM/TM prestaties</h2>
+          ${table(["Teamlid", "Rol", "Open items", "Gem. reactietijd", "Doorlooptijd", "Signaal"], [
+            ["Rik Heijmen", "AM", "12", "1,8 dagen", "1,2 dagen", "Op schema"],
+            ["Marieke Janssen", "AM", "7", "1,1 dagen", "0,9 dagen", "Op schema"],
+            ["Jamie van Dijk", "TM", "5", "0,7 dagen", "0,5 dagen", "Governance loopt door"],
+            ["Jyvany Rood", "HR-admin", "9", "1,5 dagen", "1,3 dagen", "Niet gevonden neemt toe"]
+          ])}
+        </section>
+        <section>
+          <h2>Read-only wijzigingsbeeld</h2>
+          ${table(["Wijziging", "Route", "Status", "Impact", "Actie"], changeRows().map((row) => [row[0], row[2], row[3], row[4], row[5]]))}
+        </section>
+      `;
+    }
+
+    function renderDirectorChanges() {
+      return `
+        <h1>Wijzigingen read-only</h1>
+        <section>
+          <h2>Portfolio</h2>
+          ${table(["Klant", "Open acties", "Wacht op klant", "Wacht op HR", "Wacht op TM", "Gem. doorlooptijd"], [
+            ["ABC Metaal", "7", "2", "2", "1", "1,6 dagen"],
+            ["Nolian", "4", "1", "1", "0", "1,2 dagen"],
+            ["Spermo B.V.", "5", "0", "3", "1", "2,4 dagen"]
+          ])}
+        </section>
+        <section>
+          <h2>Wijzigingen</h2>
+          ${table(["Wijziging", "Route", "Status", "Impact"], changeRows().map((row) => [row[0], row[2], row[3], row[4]]))}
+        </section>
+      `;
+    }
+
+    function renderDirectorAudit() {
+      return `
+        <h1>Audit read-only</h1>
+        <section>
+          <h2>Governance signalen</h2>
+          ${table(["Periode", "Overrides", "TM-fiats", "Klanttekeningen", "Systeemcontroles"], [
+            ["Deze week", "2", "14", "6", "3"],
+            ["Deze maand", "9", "47", "18", "11"],
+            ["Q2", "21", "136", "52", "29"]
+          ])}
+        </section>
+      `;
+    }
+
+    function renderInternalCustomers() {
+      return `
+        <h1>Klanten</h1>
+        <section>
+          <p class="row">
+            <button class="primary" type="button" data-modal-title="Nieuwe klant" data-modal-body="opent nieuwe-klant formulier.">+ Nieuwe klant</button>
+            <button type="button" data-modal-title="Start nieuwe AVP" data-modal-body="start AVP uitvraag.">+ Start nieuwe AVP</button>
+          </p>
+          ${table(["Klant", "Label", "Plaatsingen", "Actie", "Laatste contact", ""], [
+            ["ABC Metaal", "Maintec", "12 actief", "2", "6 mei 2026", actionButton("Open", "ABC Metaal", "opent klantdetail.")],
+            ["Nolian Industrial Chemicals", "Tecforce", "6 actief", "0", "3 mei 2026", actionButton("Open", "Nolian", "opent klantdetail.")],
+            ["Spermo B.V.", "Maintec", "4 actief", "1", "29 apr 2026", actionButton("Open", "Spermo", "opent klantdetail.")]
+          ])}
+        </section>
+      `;
+    }
+
+    function renderInternalCustomerDetail() {
+      const rows = employees.map((employee) => [
+        `<strong>${employeeLabel(employee)}</strong>`,
+        `${employee.role} - ${employee.hours}`,
+        mavpPlainText(employee),
+        placementStatus(employee),
+        actionButton("Open", employee.name, "opent medewerker.")
+      ]);
+
+      return `
+        <h1>ABC Metaal</h1>
+        <section class="grid">
+          ${stat("Actieve plaatsingen", "12")}
+          ${stat("AVP geldig", "1")}
+          ${stat("Wacht op actie", "2")}
+          ${stat("Laatste contact", "6 mei 2026")}
+        </section>
+        <section>
+          <h2>Medewerkers</h2>
+          ${table(["Medewerker", "Functie", "M-AVP", "Plaatsing", ""], rows)}
+        </section>
+        <section>
+          <h2>AVP</h2>
+          <p><strong>AVP - ABC Metaal - 2026 - v1.0</strong> <span class="pill">Getekend</span></p>
+          <p class="row">${actionButton("Bekijk AVP", "AVP", "opent AVP.")}${actionButton("Download PDF", "Download", "downloadt PDF.")}</p>
+        </section>
+      `;
+    }
+
+    function renderInternalEmployeeDetail() {
+      const employee = employees.find((item) => item.id === "karim") || employees[0];
+      const pending = employee.mavp.pending;
+      const pendingAction = pending
+        ? actionButton(`M-AVP ${pending.version} opvolgen`, `M-AVP ${employeeLabel(employee)}`, "opent de open wijziging voor deze medewerker.")
+        : actionButton("Bekijk M-AVP", `M-AVP ${employeeLabel(employee)}`, "opent het M-AVP rapport.");
+      const activityRows = [
+        pending
+          ? ["Vandaag", `Wijziging ${pending.version} staat klaar voor opvolging`, pendingAction]
+          : ["Vandaag", `${currentMavpSummary(employee)} beschikbaar`, actionButton("Bekijk M-AVP", `M-AVP ${employeeLabel(employee)}`, "opent het rapport.")],
+        ["1 jun 2026", "Controleer of plaatsing nog actueel is", actionButton("Notificatie", "Notificatie", "opent notificatie.")],
+        ["12 apr 2026", "Beoordelingsrapport ontvangen via Susanna", actionButton("Open upload", "Upload", "opent upload.")],
+        ["5 feb 2026", "TAP gegenereerd door Marieke op verzoek Rik", actionButton("Open TAP", "TAP", "opent TAP.")]
+      ];
+
+      return `
+        <h1>${employee.name} - ABC Metaal</h1>
+        <p class="page-intro">${displayBirth(employee.birth)} - ${employee.role} - ${employee.hours}</p>
+        <section>
+          <h2>Lifecycle</h2>
+          ${renderLifecycle(employee)}
+        </section>
+        <section class="${pending ? "notice" : ""}">
+          <h2>Nu doen</h2>
+          <p>${pending
+            ? `${employee.name} is actief geplaatst op ${employee.placement.basisMavp}. Er staat daarnaast een nieuwe M-AVP-wijziging klaar.`
+            : `${employee.name} heeft geen open M-AVP-wijziging.`}</p>
+          <p class="row">
+            ${pendingAction}
+            ${employee.placement.status === "active" ? actionButton("Einde plaatsing opstarten", "Einde plaatsing", "opent de interne stap om deze plaatsing te sluiten.") : ""}
+          </p>
+        </section>
+        <section>
+          <h2>Activiteit Karim</h2>
+          ${table(["Datum", "Activiteit", "Actie"], activityRows)}
+        </section>
+        <section>
+          <h2>Plaatsing Karim</h2>
+          <p>ABC Metaal - ${placementStatus(employee).toLowerCase()} - start ${placementStartLabel(employee)} - ${employee.hours}</p>
+          <p class="row">
+            ${actionButton("AVP getekend", "AVP", "opent Parify Docs.")}
+            ${actionButton(`M-AVP ${employee.placement.basisMavp} getekend`, "M-AVP", "opent Parify Docs.")}
+            ${pending ? actionButton(`Wijziging ${pending.version} opvolgen`, "M-AVP wijziging", "opent de nieuwe M-AVP-versie.") : ""}
+            ${actionButton("Componentenwijzer gereed", "Componentenwijzer", "opent Componentenwijzer.")}
+            ${actionButton(`Plaatsingsbewijs ${placementProofStatus(employee).toLowerCase()}`, "Plaatsingsbewijs", "opent Uploads.")}
+          </p>
+        </section>
+      `;
+    }
+
+    function renderInternalDocs() {
+      return `
+        <h1>Dossiercentrum</h1>
+        <section>
+          <h2>Documenten</h2>
+          <p class="muted">Zoeken werkt hier ook op medewerker, klant, documenttype en status.</p>
+          ${table(["Document", "Context", "Type", "Status", "Actie"], filteredDocs().map((doc) => [
+            doc[0], doc[2], doc[1], doc[4], actionButton("Open", doc[0], "opent documentmodal met Downloaden, Delen en Archiveren.")
+          ]))}
+        </section>
+      `;
+    }
+
+    function table(headers, rows) {
+      return `
+        <table>
+          <thead>
+            <tr>${headers.map((header) => `<th>${header}</th>`).join("")}</tr>
+          </thead>
+          <tbody>
+            ${rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function tile(title, body, action, modalBody) {
+      return `
+        <article>
+          <h3>${title}</h3>
+          <p>${body}</p>
+          <p>${actionButton(action, title, modalBody)}</p>
+        </article>
+      `;
+    }
+
+    function stat(label, value) {
+      return `<article><h3>${label}</h3><p><strong>${value}</strong></p></article>`;
+    }
+
+    function isClientView() {
+      return state.view.startsWith("client-");
+    }
+
+    function render() {
+      syncControls();
+      renderNav();
+      renderAccountMenu();
+
+      const renderers = {
+        "client-inbox": renderClientInbox,
+        "client-avp": renderClientAvp,
+        "client-placements": renderClientPlacements,
+        "client-mavps": renderClientMavps,
+        "client-employee-detail": renderClientEmployeeDetail,
+        "client-change-submit": renderClientChangeSubmit,
+        "client-docs": renderClientDocs,
+        "client-users": renderClientUsers,
+        "client-help": renderClientHelp,
+        "am-dashboard": renderInternalDashboard,
+        "am-changes": renderAmChanges,
+        "am-classify": renderAmClassify,
+        "am-assisted": renderAmAssisted,
+        "internal-customers": renderInternalCustomers,
+        "internal-customer-detail": renderInternalCustomerDetail,
+        "internal-employee-detail": renderInternalEmployeeDetail,
+        "internal-cw-overview": renderInternalCwOverview,
+        "internal-cw-detail": renderInternalCwDetail,
+        "internal-docs": renderInternalDocs,
+        "tm-dashboard": renderTmDashboard,
+        "tm-approvals": renderTmApprovals,
+        "tm-review": renderTmReview,
+        "tm-team": renderTmTeam,
+        "tm-audit": renderTmAudit,
+        "hr-dashboard": renderHrDashboard,
+        "hr-cao": renderHrCao,
+        "hr-new-change": renderHrNewChange,
+        "hr-impact": renderHrImpact,
+        "hr-not-found": renderHrNotFound,
+        "hr-base-values": renderHrBaseValues,
+        "hr-tap": renderHrTap,
+        "hr-audit": renderHrAudit,
+        "director-dashboard": renderDirectorDashboard,
+        "director-changes": renderDirectorChanges,
+        "director-audit": renderDirectorAudit
+      };
+
+      app.innerHTML = `${state.environment === "client" && isClientView() ? clientSearchBar() : ""}${(renderers[state.view] || renderInternalDashboard)()}`;
+      bindRenderedActions();
+      window.parifyAudit = assertDemoData;
+      window.parifyState = state;
+      window.parifyAuditReport = renderAuditReport;
+      updateAuditStatus();
+      app.focus();
+    }
+
+    function bindRenderedActions() {
+      app.querySelectorAll("[data-view]").forEach((button) => {
+        button.addEventListener("click", () => {
+          state.view = button.dataset.view;
+          render();
+        });
+      });
+
+      app.querySelectorAll("[data-doc-filter]").forEach((button) => {
+        button.addEventListener("click", () => {
+          state.docFilter = button.dataset.docFilter;
+          render();
+        });
+      });
+
+      app.querySelector("#openSearch")?.addEventListener("click", openSearchDialog);
+      app.querySelectorAll("[data-search-suggest]").forEach((button) => {
+        button.addEventListener("click", () => {
+          state.search = button.dataset.searchSuggest;
+          render();
+        });
+      });
+
+      app.querySelectorAll("[data-modal-title]").forEach((button) => {
+        button.addEventListener("click", () => {
+          openDemoModal(button);
+        });
+      });
+
+      app.querySelectorAll("[data-open-employee]").forEach((button) => {
+        button.addEventListener("click", () => {
+          state.selectedEmployeeId = button.dataset.openEmployee;
+          state.view = "client-employee-detail";
+          render();
+        });
+      });
+
+    }
+
+    environmentSelect.addEventListener("change", () => {
+      state.environment = environmentSelect.value;
+      state.role = roles[state.environment][0][0];
+      state.view = currentViews()[0][0];
+      state.scenario = currentScenarios()[0][0];
+      render();
+    });
+
+    roleSelect.addEventListener("change", () => {
+      state.role = roleSelect.value;
+      state.view = currentViews()[0][0];
+      render();
+    });
+
+    viewSelect.addEventListener("change", () => {
+      state.view = viewSelect.value;
+      render();
+    });
+
+    scenarioSelect.addEventListener("change", () => {
+      state.scenario = scenarioSelect.value;
+      render();
+    });
+
+    searchInput.addEventListener("input", () => {
+      state.search = searchInput.value;
+    });
+
+    searchInput.addEventListener("change", () => {
+      state.search = searchInput.value;
+      render();
+    });
+
+    searchInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        state.search = searchInput.value;
+        render();
+      }
+    });
+
+    sideNav.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-view]");
+      if (!button) return;
+      state.view = button.dataset.view;
+      render();
+    });
+
+    accountTrigger.addEventListener("click", () => {
+      if (state.environment === "client") {
+        closeAccountMenu();
+        openDemoModal({
+          dataset: {
+            modalTitle: accountActionTitle("profile"),
+            modalBody: accountActionBody("profile")
+          }
+        });
+        return;
+      }
+      state.accountMenuOpen = !state.accountMenuOpen;
+      renderAccountMenu();
+    });
+
+    accountMenu.addEventListener("click", (event) => {
+      const viewButton = event.target.closest("[data-account-view]");
+      if (viewButton) {
+        state.view = viewButton.dataset.accountView;
+        closeAccountMenu();
+        render();
+        return;
+      }
+
+      const button = event.target.closest("[data-modal-title]");
+      if (!button) return;
+      closeAccountMenu();
+      openDemoModal(button);
+    });
+
+    accountMenu.addEventListener("click", (event) => {
+      const actionButton = event.target.closest("[data-account-action]");
+      if (!actionButton) return;
+      closeAccountMenu();
+      openDemoModal({
+        dataset: {
+          modalTitle: accountActionTitle(actionButton.dataset.accountAction),
+          modalBody: accountActionBody(actionButton.dataset.accountAction)
+        }
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!state.accountMenuOpen) return;
+      if (event.target.closest(".account-card")) return;
+      closeAccountMenu();
+    });
+
+    document.querySelector("#demoContext").addEventListener("click", () => {
+      openDemoModal({
+        dataset: {
+          modalTitle: "Demo-uitleg",
+          modalBody: demoContextText()
+        }
+      });
+    });
+
+    auditStatus.addEventListener("click", () => {
+      openDemoModal({
+        dataset: {
+          modalTitle: "Automatische audit",
+          modalBody: renderAuditReport()
+        }
+      });
+    });
+
+    searchDialogInput.addEventListener("input", () => {
+      state.search = searchDialogInput.value;
+      searchInput.value = state.search;
+      renderSearchDialog();
+    });
+
+    searchArchive.addEventListener("change", () => {
+      state.includeArchive = searchArchive.checked;
+      renderSearchDialog();
+    });
+
+    searchFilters.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-search-filter]");
+      if (!button) return;
+      state.searchFilter = button.dataset.searchFilter;
+      renderSearchDialog();
+    });
+
+    searchResults.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-search-open]");
+      if (!button) return;
+      searchDialog.close();
+      openDemoModal({
+        dataset: {
+          modalTitle: button.dataset.title,
+          modalBody: button.dataset.body
+        }
+      });
+      render();
+    });
+
+    searchDialog.addEventListener("close", () => {
+      render();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeAccountMenu();
+      }
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (state.environment === "client") openSearchDialog();
+      }
+    });
+
+    document.querySelector("#reset").addEventListener("click", () => {
+      state.environment = "client";
+      state.role = "client-user";
+      state.view = "client-inbox";
+      state.scenario = "normal";
+      state.search = "";
+      state.docFilter = "all";
+      state.searchFilter = "all";
+      state.includeArchive = false;
+      state.accountMenuOpen = false;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

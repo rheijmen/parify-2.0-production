@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Parify — Medewerker Overzicht (sketch)</title>
+<style>
+:root {
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #6b6b6b;
+  --color-text-tertiary: #9c9b96;
+  --color-text-info: #185fa5;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f3f2ee;
+  --color-background-tertiary: #ebeae5;
+  --color-border-tertiary: rgba(0,0,0,0.10);
+  --color-border-secondary: rgba(0,0,0,0.20);
+  --color-border-primary: rgba(0,0,0,0.40);
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-xl: 16px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 32px 16px; background: var(--color-background-tertiary); font-family: var(--font-sans); color: var(--color-text-primary); }
+.page { max-width: 700px; margin: 0 auto; background: var(--color-background-primary); border-radius: var(--border-radius-xl); padding: 32px; border: 0.5px solid var(--color-border-tertiary); }
+button { font-family: inherit; font-size: 13px; background: transparent; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 6px 12px; color: var(--color-text-primary); cursor: pointer; }
+button:hover { background: var(--color-background-secondary); }
+a { color: var(--color-text-info); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.pill-solid { background: var(--color-text-primary); color: var(--color-background-primary); font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 500; }
+.pill-outline { border: 0.5px solid var(--color-border-secondary); color: var(--color-text-secondary); font-size: 11px; padding: 1.5px 8px; border-radius: 999px; font-weight: 500; }
+.pill-light { background: var(--color-background-secondary); color: var(--color-text-primary); font-size: 12px; padding: 3px 10px; border-radius: 999px; font-weight: 500; }
+@media print {
+  body { padding: 0; background: white; }
+  .page { border: none; padding: 24px; max-width: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 1.25rem; flex-wrap: wrap;">
+  <div>
+    <div style="font-size: 11px; color: var(--color-text-secondary); margin-bottom: 4px; letter-spacing: 0.5px; text-transform: uppercase;">Medewerker overzicht</div>
+    <h1 style="margin: 0 0 4px; font-size: 22px; font-weight: 500;">Karim</h1>
+    <div style="font-size: 13px; color: var(--color-text-secondary);">12-7-1989 · elektricien · <a href="#">CV</a></div>
+  </div>
+  <div style="display: flex; gap: 8px; flex-shrink: 0;">
+    <button>TAP verzoek</button>
+    <button>Document toevoegen</button>
+  </div>
+</div>
+
+<div style="margin-bottom: 1.5rem;">
+  <div style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 10px;">Fase</div>
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;">
+    <div style="background: var(--color-background-secondary); padding: 10px 12px; border-radius: var(--border-radius-md);">
+      <div style="font-size: 11px; color: var(--color-text-secondary); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 2px;">1</div>
+      <div style="font-size: 13px; color: var(--color-text-primary); font-weight: 500;">M-AVP getekend</div>
+    </div>
+    <div style="background: var(--color-background-secondary); padding: 10px 12px; border-radius: var(--border-radius-md);">
+      <div style="font-size: 11px; color: var(--color-text-secondary); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 2px;">2</div>
+      <div style="font-size: 13px; color: var(--color-text-primary); font-weight: 500;">Plaatsingsbevestiging</div>
+    </div>
+    <div style="background: var(--color-background-primary); padding: 9px 11px; border-radius: var(--border-radius-md); border: 1.5px solid var(--color-border-primary);">
+      <div style="font-size: 11px; color: var(--color-text-primary); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 2px; font-weight: 500;">3 · nu</div>
+      <div style="font-size: 13px; color: var(--color-text-primary); font-weight: 500;">Actief geplaatst</div>
+    </div>
+    <div style="background: var(--color-background-tertiary); padding: 10px 12px; border-radius: var(--border-radius-md);">
+      <div style="font-size: 11px; color: var(--color-text-tertiary); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 2px;">4</div>
+      <div style="font-size: 13px; color: var(--color-text-tertiary); font-weight: 500;">Uitdienst</div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom: 1.5rem;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px;">
+    <div style="font-size: 13px; color: var(--color-text-secondary);">Plaatsing</div>
+    <a href="#" style="font-size: 13px;">Alle (2)</a>
+  </div>
+  <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px 16px;">
+    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;">
+      <div>
+        <div style="font-size: 15px; font-weight: 500;">ABC Metaal</div>
+        <div style="font-size: 13px; color: var(--color-text-secondary);">1-2-2026 — heden · 38u/week</div>
+      </div>
+      <span class="pill-light">Actief</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+      <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px;">
+        <div style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px;">AVP</div>
+        <div style="font-size: 14px; font-weight: 500; margin-bottom: 6px;">v1.0 · 28-1-2026</div>
+        <span class="pill-solid">Getekend</span>
+      </div>
+      <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px;">
+        <div style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px;">M-AVP</div>
+        <div style="font-size: 14px; font-weight: 500; margin-bottom: 6px;">v1.1 · 28-1-2026</div>
+        <span class="pill-solid">Getekend</span>
+      </div>
+      <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px;">
+        <div style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px;">Componentenwijzer</div>
+        <div style="font-size: 14px; font-weight: 500; margin-bottom: 6px;">v1.0 · 30-1-2026</div>
+        <span class="pill-solid">Gereed</span>
+      </div>
+    </div>
+
+    <div style="margin-top: 12px; padding-top: 10px; border-top: 0.5px solid var(--color-border-tertiary); font-size: 13px;">
+      <a href="#">Plaatsingsbevestiging (PDF)</a>
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom: 1.5rem;">
+  <div style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 8px;">Dossiercentrum</div>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+
+    <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; font-size: 13px;">
+      <div style="padding: 10px 14px; border-bottom: 0.5px solid var(--color-border-tertiary); background: var(--color-background-secondary);">
+        <div style="font-size: 11px; color: var(--color-text-secondary); letter-spacing: 0.3px; text-transform: uppercase;">Parify Docs · 4</div>
+      </div>
+      <div style="padding: 8px 14px; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 12px;">
+        <a href="#">ABC Metaal - AVP - 2026 - V1.0.pdf</a>
+      </div>
+      <div style="padding: 8px 14px; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 12px;">
+        <a href="#">ABC Metaal - MAVP - Electricien - Karim - 28-01-2026 - V1.1.pdf</a>
+      </div>
+      <div style="padding: 8px 14px; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 12px;">
+        <a href="#">ABC Metaal - CW - Electricien - Karim - 30-01-2026 - V1.0.xlsx</a>
+      </div>
+      <div style="padding: 8px 14px; font-size: 12px;">
+        <a href="#">ABC Metaal - TAP - Electricien - Karim - 05-02-2026 - V1.0.pdf</a>
+      </div>
+    </div>
+
+    <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; font-size: 13px;">
+      <div style="padding: 10px 14px; border-bottom: 0.5px solid var(--color-border-tertiary); background: var(--color-background-secondary);">
+        <div style="font-size: 11px; color: var(--color-text-secondary); letter-spacing: 0.3px; text-transform: uppercase;">Uploads · 4</div>
+      </div>
+      <div style="padding: 8px 14px; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 12px;">
+        <a href="#">CV - Karim.pdf</a>
+      </div>
+      <div style="padding: 8px 14px; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 12px;">
+        <a href="#">Plaatsingsbevestiging - Karim - 30-01-2026.pdf</a>
+      </div>
+      <div style="padding: 8px 14px; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 12px;">
+        <a href="#">Arbeidsovereenkomst - Karim.pdf</a>
+      </div>
+      <div style="padding: 8px 14px; font-size: 12px;">
+        <a href="#">Beoordelingsrapport-Q1 - Karim - 12-04-2026.pdf</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div style="margin-bottom: 1rem;">
+  <div style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 8px;">Activiteit</div>
+  <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px 16px; font-size: 13px;">
+    <div style="display: flex; gap: 10px; padding-bottom: 10px; border-bottom: 0.5px solid var(--color-border-tertiary); margin-bottom: 10px;">
+      <div style="font-variant-numeric: tabular-nums; color: var(--color-text-secondary); white-space: nowrap; min-width: 70px;">12 apr 2026</div>
+      <div>Beoordelingsrapport ontvangen via Susanna · geüpload door Rik</div>
+    </div>
+    <div style="display: flex; gap: 10px; padding-bottom: 10px; border-bottom: 0.5px solid var(--color-border-tertiary); margin-bottom: 10px;">
+      <div style="font-variant-numeric: tabular-nums; color: var(--color-text-secondary); white-space: nowrap; min-width: 70px;">5 feb 2026</div>
+      <div>TAP gegenereerd door Marieke (TM) op verzoek Rik</div>
+    </div>
+    <div style="display: flex; gap: 10px; padding-bottom: 10px; border-bottom: 0.5px solid var(--color-border-tertiary); margin-bottom: 10px;">
+      <div style="font-variant-numeric: tabular-nums; color: var(--color-text-secondary); white-space: nowrap; min-width: 70px;">2 feb 2026</div>
+      <div>Arbeidsovereenkomst toegevoegd aan dossier</div>
+    </div>
+    <div style="display: flex; gap: 10px; padding-bottom: 10px; border-bottom: 0.5px solid var(--color-border-tertiary); margin-bottom: 10px;">
+      <div style="font-variant-numeric: tabular-nums; color: var(--color-text-secondary); white-space: nowrap; min-width: 70px;">1 feb 2026</div>
+      <div>Plaatsing actief — plaatsingsbevestiging verwerkt</div>
+    </div>
+    <div style="display: flex; gap: 10px;">
+      <div style="font-variant-numeric: tabular-nums; color: var(--color-text-secondary); white-space: nowrap; min-width: 70px;">28 jan 2026</div>
+      <div>M-AVP getekend door Tonnie (klant-tekening)</div>
+    </div>
+    <div style="margin-top: 10px; display: flex; gap: 16px;">
+      <a href="#">Volledige tijdlijn</a>
+      <a href="#">Tijdlijn als PDF</a>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

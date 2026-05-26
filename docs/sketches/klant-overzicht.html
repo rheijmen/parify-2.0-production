@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Parify — Klant Overzicht (sketch)</title>
+<style>
+:root {
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #6b6b6b;
+  --color-text-tertiary: #9c9b96;
+  --color-text-info: #185fa5;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f3f2ee;
+  --color-background-tertiary: #ebeae5;
+  --color-border-tertiary: rgba(0,0,0,0.10);
+  --color-border-secondary: rgba(0,0,0,0.20);
+  --color-border-primary: rgba(0,0,0,0.40);
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-xl: 16px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 32px 16px; background: var(--color-background-tertiary); font-family: var(--font-sans); color: var(--color-text-primary); }
+.page { max-width: 720px; margin: 0 auto; background: var(--color-background-primary); border-radius: var(--border-radius-xl); padding: 32px; border: 0.5px solid var(--color-border-tertiary); }
+button { font-family: inherit; font-size: 13px; background: transparent; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 6px 12px; color: var(--color-text-primary); cursor: pointer; }
+button:hover { background: var(--color-background-secondary); }
+a { color: var(--color-text-info); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.pill-solid { background: var(--color-text-primary); color: var(--color-background-primary); font-size: 12px; padding: 3px 10px; border-radius: 999px; font-weight: 500; }
+.pill-light { background: var(--color-background-secondary); color: var(--color-text-primary); font-size: 11px; padding: 3px 9px; border-radius: 999px; font-weight: 500; }
+.pill-outline { border: 0.5px solid var(--color-border-secondary); color: var(--color-text-secondary); font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 500; }
+.tab-btn { font-family: inherit; font-size: 12px; background: transparent; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 4px 10px; color: var(--color-text-secondary); cursor: pointer; }
+.tab-btn.tab-active { background: var(--color-text-primary); color: var(--color-background-primary); border-color: var(--color-text-primary); }
+.row-clickable { cursor: pointer; }
+.row-clickable:hover { background: var(--color-background-secondary); }
+.title-link { color: var(--color-text-primary); text-decoration: none; border-bottom: 1px dotted var(--color-border-tertiary); }
+.title-link:hover { border-bottom-color: var(--color-border-secondary); text-decoration: none; }
+@media print {
+  body { padding: 0; background: white; }
+  .page { border: none; padding: 24px; max-width: none; }
+  .tab-btn { display: none; }
+  [data-pane="aankomend"] { display: block !important; margin-top: 12px; padding-top: 12px; border-top: 0.5px solid var(--color-border-tertiary); }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 1.25rem; flex-wrap: wrap;">
+  <div>
+    <div style="font-size: 11px; color: var(--color-text-secondary); margin-bottom: 4px; letter-spacing: 0.5px; text-transform: uppercase;">Klant overzicht</div>
+    <h1 style="margin: 0 0 4px; font-size: 22px; font-weight: 500;"><a href="#" class="title-link">ABC Metaal</a></h1>
+    <div style="font-size: 13px; color: var(--color-text-secondary);">KvK 12345678 · Amsterdam · label Maintec · accountmanager Rik Heijmen · <a href="#">Pas aan</a></div>
+  </div>
+  <div style="display: flex; gap: 8px; flex-shrink: 0;">
+    <button>Nieuwe AVP</button>
+    <button>Notitie</button>
+    <button>Mail</button>
+  </div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 1.5rem;">
+  <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px;">
+    <div style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px;">Actieve plaatsingen</div>
+    <div style="font-size: 22px; font-weight: 500;">12</div>
+  </div>
+  <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px;">
+    <div style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px;">AVP geldig</div>
+    <div style="font-size: 22px; font-weight: 500;">1</div>
+  </div>
+  <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px;">
+    <div style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px;">Wacht op actie</div>
+    <div style="font-size: 22px; font-weight: 500;">2</div>
+  </div>
+  <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px;">
+    <div style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px;">Laatste contact</div>
+    <div style="font-size: 14px; font-weight: 500; padding-top: 4px;">6 mei 2026</div>
+  </div>
+</div>
+
+<div style="margin-bottom: 1.5rem;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px;">
+    <div style="font-size: 13px; color: var(--color-text-secondary);">Medewerkers</div>
+    <a href="#" style="font-size: 13px;">Bekijk alle (12)</a>
+  </div>
+  <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden;">
+    <div class="row-clickable" style="display: grid; grid-template-columns: 1.2fr 90px 1fr 110px 60px; gap: 12px; align-items: center; padding: 10px 16px; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 14px;">
+      <div style="font-weight: 500;">Anouk</div>
+      <div style="font-size: 13px; color: var(--color-text-secondary); font-variant-numeric: tabular-nums;">3-2-1995</div>
+      <div style="font-size: 13px; color: var(--color-text-secondary);">monteur</div>
+      <span class="pill-outline" style="justify-self: start;">M-AVP bezig</span>
+      <a href="#" style="font-size: 13px; text-align: right;">Open</a>
+    </div>
+    <div class="row-clickable" style="display: grid; grid-template-columns: 1.2fr 90px 1fr 110px 60px; gap: 12px; align-items: center; padding: 10px 16px; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 14px;">
+      <div style="font-weight: 500;">Bram</div>
+      <div style="font-size: 13px; color: var(--color-text-secondary); font-variant-numeric: tabular-nums;">22-11-1982</div>
+      <div style="font-size: 13px; color: var(--color-text-secondary);">lasser</div>
+      <span class="pill-outline" style="justify-self: start;">Wacht plaatsing</span>
+      <a href="#" style="font-size: 13px; text-align: right;">Open</a>
+    </div>
+    <div class="row-clickable" style="display: grid; grid-template-columns: 1.2fr 90px 1fr 110px 60px; gap: 12px; align-items: center; padding: 10px 16px; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 14px;">
+      <div style="font-weight: 500;">Karim</div>
+      <div style="font-size: 13px; color: var(--color-text-secondary); font-variant-numeric: tabular-nums;">12-7-1989</div>
+      <div style="font-size: 13px; color: var(--color-text-secondary);">elektricien</div>
+      <span class="pill-light" style="justify-self: start;">Actief</span>
+      <a href="#" style="font-size: 13px; text-align: right;">Open</a>
+    </div>
+    <div class="row-clickable" style="display: grid; grid-template-columns: 1.2fr 90px 1fr 110px 60px; gap: 12px; align-items: center; padding: 10px 16px; font-size: 14px;">
+      <div style="font-weight: 500;">Sanne</div>
+      <div style="font-size: 13px; color: var(--color-text-secondary); font-variant-numeric: tabular-nums;">8-5-1990</div>
+      <div style="font-size: 13px; color: var(--color-text-secondary);">constructeur</div>
+      <span class="pill-light" style="justify-self: start;">Actief</span>
+      <a href="#" style="font-size: 13px; text-align: right;">Open</a>
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom: 1.5rem;">
+  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 12px;">
+    <div style="font-size: 13px; color: var(--color-text-secondary);">Activiteit</div>
+    <div style="display: flex; gap: 4px;">
+      <button class="tab-btn tab-active" data-target="recent">Recent</button>
+      <button class="tab-btn" data-target="aankomend">Aankomend</button>
+    </div>
+  </div>
+
+  <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px 16px; font-size: 13px;">
+
+    <div data-pane="recent">
+      <div style="display: flex; gap: 12px; padding-bottom: 10px; border-bottom: 0.5px solid var(--color-border-tertiary); margin-bottom: 10px;">
+        <div style="font-variant-numeric: tabular-nums; color: var(--color-text-secondary); white-space: nowrap; min-width: 70px;">6 mei</div>
+        <div>Mail geopend door Tonnie</div>
+      </div>
+      <div style="display: flex; gap: 12px; padding-bottom: 10px; border-bottom: 0.5px solid var(--color-border-tertiary); margin-bottom: 10px;">
+        <div style="font-variant-numeric: tabular-nums; color: var(--color-text-secondary); white-space: nowrap; min-width: 70px;">4 mei</div>
+        <div>Reminder verstuurd voor M-AVP Anouk</div>
+      </div>
+      <div style="display: flex; gap: 12px; padding-bottom: 10px; border-bottom: 0.5px solid var(--color-border-tertiary); margin-bottom: 10px;">
+        <div style="font-variant-numeric: tabular-nums; color: var(--color-text-secondary); white-space: nowrap; min-width: 70px;">28 apr</div>
+        <div>M-AVP Bram afgerond namens klant</div>
+      </div>
+      <div style="display: flex; gap: 12px;">
+        <div style="font-variant-numeric: tabular-nums; color: var(--color-text-secondary); white-space: nowrap; min-width: 70px;">10 mrt</div>
+        <div>AVP getekend door Tonnie</div>
+      </div>
+      <div style="margin-top: 10px;"><a href="#">Volledige tijdlijn</a></div>
+    </div>
+
+    <div data-pane="aankomend" style="display: none;">
+      <div style="display: flex; gap: 12px; padding-bottom: 10px; border-bottom: 0.5px solid var(--color-border-tertiary); margin-bottom: 10px;">
+        <div style="font-variant-numeric: tabular-nums; color: var(--color-text-secondary); white-space: nowrap; min-width: 70px;">11 mei</div>
+        <div>AM-actiemoment — M-AVP Anouk onafgemaakt &gt;7 dagen</div>
+      </div>
+      <div style="display: flex; gap: 12px; padding-bottom: 10px; border-bottom: 0.5px solid var(--color-border-tertiary); margin-bottom: 10px;">
+        <div style="font-variant-numeric: tabular-nums; color: var(--color-text-secondary); white-space: nowrap; min-width: 70px;">31 mei</div>
+        <div>Vakantiebijslag-uitbetaling — Karim, Anouk, Sanne</div>
+      </div>
+      <div style="display: flex; gap: 12px;">
+        <div style="font-variant-numeric: tabular-nums; color: var(--color-text-secondary); white-space: nowrap; min-width: 70px;">1 jul</div>
+        <div>Nieuwe CAO Metaal &amp; Techniek effective — AVP-impact verwacht</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1.5rem;">
+  <div>
+    <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px;">
+      <div style="font-size: 13px; color: var(--color-text-secondary);">Notities</div>
+      <a href="#" style="font-size: 13px;">Toevoegen</a>
+    </div>
+    <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px 16px; font-size: 13px;">
+      <div>Klant antwoordt traag op email — bel rechtstreeks (Tonnie heeft voicemail vol, Susanna is bereikbaar tussen 10-12u).</div>
+      <div style="color: var(--color-text-secondary); margin-top: 6px; font-size: 12px;">Rik · 4 mei 2026</div>
+    </div>
+  </div>
+
+  <div>
+    <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px;">
+      <div style="font-size: 13px; color: var(--color-text-secondary);">Contactpersonen · 2</div>
+      <a href="#" style="font-size: 13px;">Beheer</a>
+    </div>
+    <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px 16px; font-size: 13px;">
+      <div style="margin-bottom: 12px; padding-bottom: 12px; border-bottom: 0.5px solid var(--color-border-tertiary);">
+        <div style="font-size: 14px; font-weight: 500;"><a href="#" style="color: var(--color-text-primary); text-decoration: none;">Susanna Linker</a></div>
+        <div style="color: var(--color-text-secondary);">HR Manager · klantcontactpersoon</div>
+        <div style="margin-top: 2px;"><a href="mailto:s.linker@abcmetaal.nl">s.linker@abcmetaal.nl</a></div>
+      </div>
+      <div>
+        <div style="font-size: 14px; font-weight: 500;"><a href="#" style="color: var(--color-text-primary); text-decoration: none;">Tonnie van Dijk</a></div>
+        <div style="color: var(--color-text-secondary);">Eigenaar · tekenbevoegd</div>
+        <div style="margin-top: 2px;"><a href="mailto:tonnie@abcmetaal.nl">tonnie@abcmetaal.nl</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom: 1rem;">
+  <div style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 8px;">AVP</div>
+  <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px 16px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+      <div>
+        <div style="font-size: 15px; font-weight: 500; margin-bottom: 2px;"><a href="#" style="color: var(--color-text-primary); text-decoration: none;">AVP — ABC Metaal — 2026 · v1.0</a></div>
+        <div style="font-size: 13px; color: var(--color-text-secondary);">Getekend door Tonnie van Dijk · 10-3-2026 · geldig tot 31-12-2026</div>
+      </div>
+      <span class="pill-solid">Getekend</span>
+    </div>
+    <div style="margin-top: 10px; padding-top: 10px; border-top: 0.5px solid var(--color-border-tertiary); display: flex; gap: 16px; font-size: 13px; flex-wrap: wrap;">
+      <a href="#">Bekijk AVP</a>
+      <a href="#">Versies (3)</a>
+      <a href="#">Download JSON</a>
+      <a href="#">Download PDF</a>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+(function () {
+  var tabs = document.querySelectorAll('.tab-btn');
+  var panes = document.querySelectorAll('[data-pane]');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var target = t.getAttribute('data-target');
+      tabs.forEach(function (x) { x.classList.toggle('tab-active', x === t); });
+      panes.forEach(function (p) {
+        p.style.display = p.getAttribute('data-pane') === target ? '' : 'none';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
